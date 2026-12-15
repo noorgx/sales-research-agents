@@ -1,0 +1,1109 @@
+[
+  {
+    "id": "co-01",
+    "name": "Brightloom",
+    "domain": "brightloom.test",
+    "industry": "B2B SaaS",
+    "description": "field service app",
+    "employees": 3200,
+    "hq_city": "Leeds",
+    "country": "GB",
+    "founded": 2016,
+    "tech_stack": [
+      "BigQuery",
+      "Dataform"
+    ],
+    "funding_stage": "Series B",
+    "signal": {
+      "type": "incident",
+      "detail": "Brightloom apologised for a reporting outage that delayed customer invoices",
+      "month": "2026-09"
+    },
+    "pain_point": "manual CSV exports between tools",
+    "decision_maker": {
+      "name": "Ines Alvarez",
+      "title": "COO"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-02",
+    "name": "Northforge",
+    "domain": "northforge.test",
+    "industry": "Manufacturing",
+    "description": "industrial sensors",
+    "employees": 450,
+    "hq_city": "Amsterdam",
+    "country": "NL",
+    "founded": 2014,
+    "tech_stack": [
+      "MySQL",
+      "Excel"
+    ],
+    "funding_stage": "Bootstrapped",
+    "signal": {
+      "type": "launch",
+      "detail": "Northforge launched an API for partners",
+      "month": "2026-11"
+    },
+    "pain_point": "no owner for data quality",
+    "decision_maker": {
+      "name": "Nico Costa",
+      "title": "COO"
+    },
+    "tier": "D"
+  },
+  {
+    "id": "co-03",
+    "name": "Quillflow",
+    "domain": "quillflow.test",
+    "industry": "E-commerce",
+    "description": "online marketplace",
+    "employees": 320,
+    "hq_city": "Toronto",
+    "country": "CA",
+    "founded": 2016,
+    "tech_stack": [
+      "Snowflake",
+      "Fivetran",
+      "Looker"
+    ],
+    "funding_stage": "Bootstrapped",
+    "signal": {
+      "type": "expansion",
+      "detail": "Quillflow opened a new office in Dublin",
+      "month": "2026-09"
+    },
+    "pain_point": "data pipelines break silently",
+    "decision_maker": {
+      "name": "Omar Dubois",
+      "title": "COO"
+    },
+    "tier": "C"
+  },
+  {
+    "id": "co-04",
+    "name": "Harborstack",
+    "domain": "harborstack.test",
+    "industry": "Fintech",
+    "description": "lending platform",
+    "employees": 25,
+    "hq_city": "Berlin",
+    "country": "DE",
+    "founded": 2008,
+    "tech_stack": [
+      "Snowflake",
+      "dbt",
+      "Airflow"
+    ],
+    "funding_stage": "Series B",
+    "signal": {
+      "type": "launch",
+      "detail": "Harborstack launched a self-serve analytics portal",
+      "month": "2026-11"
+    },
+    "pain_point": "dashboards disagree with finance numbers",
+    "decision_maker": {
+      "name": "Jonah Novak",
+      "title": "CTO"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-05",
+    "name": "Cindernest",
+    "domain": "cindernest.test",
+    "industry": "Fintech",
+    "description": "payments infrastructure",
+    "employees": 40,
+    "hq_city": "Lisbon",
+    "country": "PT",
+    "founded": 2010,
+    "tech_stack": [
+      "BigQuery",
+      "Dataform"
+    ],
+    "funding_stage": "Series B",
+    "signal": {
+      "type": "funding",
+      "detail": "Cindernest raised a Series B round of $40M",
+      "month": "2026-10"
+    },
+    "pain_point": "no owner for data quality",
+    "decision_maker": {
+      "name": "Grace Ivanova",
+      "title": "COO"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-06",
+    "name": "Mapleledger",
+    "domain": "mapleledger.test",
+    "industry": "B2B SaaS",
+    "description": "subscription analytics",
+    "employees": 40,
+    "hq_city": "Berlin",
+    "country": "DE",
+    "founded": 2012,
+    "tech_stack": [
+      "BigQuery",
+      "Dataform"
+    ],
+    "funding_stage": "Seed",
+    "signal": {
+      "type": "funding",
+      "detail": "Mapleledger raised a Series C round of $15M",
+      "month": "2026-10"
+    },
+    "pain_point": "dashboards disagree with finance numbers",
+    "decision_maker": {
+      "name": "Maya Eze",
+      "title": "VP Data"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-07",
+    "name": "Signalworks",
+    "domain": "signalworks.test",
+    "industry": "Manufacturing",
+    "description": "industrial sensors",
+    "employees": 1400,
+    "hq_city": "Toronto",
+    "country": "CA",
+    "founded": 2011,
+    "tech_stack": [
+      "BigQuery",
+      "Dataform"
+    ],
+    "funding_stage": "Series B",
+    "signal": {
+      "type": "funding",
+      "detail": "Signalworks raised a Series A round of $22M",
+      "month": "2026-09"
+    },
+    "pain_point": "slow month-end reporting",
+    "decision_maker": {
+      "name": "Elena Dubois",
+      "title": "Director of Data Engineering"
+    },
+    "tier": "C"
+  },
+  {
+    "id": "co-08",
+    "name": "Emberpath",
+    "domain": "emberpath.test",
+    "industry": "Logistics",
+    "description": "last-mile delivery",
+    "employees": 25,
+    "hq_city": "Amsterdam",
+    "country": "NL",
+    "founded": 2017,
+    "tech_stack": [
+      "BigQuery",
+      "dbt",
+      "Fivetran"
+    ],
+    "funding_stage": "Bootstrapped",
+    "signal": {
+      "type": "hiring",
+      "detail": "Emberpath is hiring a Analytics Engineer",
+      "month": "2026-09"
+    },
+    "pain_point": "manual CSV exports between tools",
+    "decision_maker": {
+      "name": "Ines Moreau",
+      "title": "Head of Analytics"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-09",
+    "name": "Tidalgrid",
+    "domain": "tidalgrid.test",
+    "industry": "Healthcare",
+    "description": "clinic scheduling software",
+    "employees": 210,
+    "hq_city": "Berlin",
+    "country": "DE",
+    "founded": 2014,
+    "tech_stack": [
+      "Redshift",
+      "Airflow",
+      "Looker"
+    ],
+    "funding_stage": "Series C",
+    "signal": {
+      "type": "hiring",
+      "detail": "Tidalgrid is hiring a Head of Data",
+      "month": "2026-09"
+    },
+    "pain_point": "manual CSV exports between tools",
+    "decision_maker": {
+      "name": "Priya Dubois",
+      "title": "Head of Analytics"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-10",
+    "name": "Granitemetrics",
+    "domain": "granitemetrics.test",
+    "industry": "Healthcare",
+    "description": "clinic scheduling software",
+    "employees": 1400,
+    "hq_city": "Chicago",
+    "country": "US",
+    "founded": 2010,
+    "tech_stack": [
+      "BigQuery",
+      "dbt",
+      "Fivetran"
+    ],
+    "funding_stage": "Series C",
+    "signal": {
+      "type": "launch",
+      "detail": "Granitemetrics launched an API for partners",
+      "month": "2026-11"
+    },
+    "pain_point": "manual CSV exports between tools",
+    "decision_maker": {
+      "name": "Ines Jensen",
+      "title": "CTO"
+    },
+    "tier": "C"
+  },
+  {
+    "id": "co-11",
+    "name": "Copperloom",
+    "domain": "copperloom.test",
+    "industry": "Logistics",
+    "description": "freight visibility",
+    "employees": 1400,
+    "hq_city": "Toronto",
+    "country": "CA",
+    "founded": 2011,
+    "tech_stack": [
+      "Databricks",
+      "Spark",
+      "dbt"
+    ],
+    "funding_stage": "Private equity backed",
+    "signal": {
+      "type": "expansion",
+      "detail": "Copperloom opened a new office in Leeds",
+      "month": "2026-10"
+    },
+    "pain_point": "no owner for data quality",
+    "decision_maker": {
+      "name": "Ben Fischer",
+      "title": "Director of Data Engineering"
+    },
+    "tier": "C"
+  },
+  {
+    "id": "co-12",
+    "name": "Orbitforge",
+    "domain": "orbitforge.test",
+    "industry": "Logistics",
+    "description": "last-mile delivery",
+    "employees": 3200,
+    "hq_city": "Austin",
+    "country": "US",
+    "founded": 2012,
+    "tech_stack": [
+      "BigQuery",
+      "Dataform"
+    ],
+    "funding_stage": "Private equity backed",
+    "signal": {
+      "type": "launch",
+      "detail": "Orbitforge launched an API for partners",
+      "month": "2026-09"
+    },
+    "pain_point": "manual CSV exports between tools",
+    "decision_maker": {
+      "name": "Jonah Ivanova",
+      "title": "COO"
+    },
+    "tier": "C"
+  },
+  {
+    "id": "co-13",
+    "name": "Willowflow",
+    "domain": "willowflow.test",
+    "industry": "Fintech",
+    "description": "lending platform",
+    "employees": 40,
+    "hq_city": "Lisbon",
+    "country": "PT",
+    "founded": 2016,
+    "tech_stack": [
+      "BigQuery",
+      "Dataform"
+    ],
+    "funding_stage": "Seed",
+    "signal": {
+      "type": "funding",
+      "detail": "Willowflow raised a Series C round of $40M",
+      "month": "2026-11"
+    },
+    "pain_point": "no owner for data quality",
+    "decision_maker": {
+      "name": "Omar Fischer",
+      "title": "CTO"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-14",
+    "name": "Summitstack",
+    "domain": "summitstack.test",
+    "industry": "E-commerce",
+    "description": "grocery delivery",
+    "employees": 40,
+    "hq_city": "Amsterdam",
+    "country": "NL",
+    "founded": 2014,
+    "tech_stack": [
+      "BigQuery",
+      "dbt",
+      "Fivetran"
+    ],
+    "funding_stage": "Bootstrapped",
+    "signal": {
+      "type": "hiring",
+      "detail": "Summitstack is hiring a Head of Data",
+      "month": "2026-10"
+    },
+    "pain_point": "data pipelines break silently",
+    "decision_maker": {
+      "name": "Ben Alvarez",
+      "title": "CTO"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-15",
+    "name": "Lumennest",
+    "domain": "lumennest.test",
+    "industry": "Fintech",
+    "description": "payments infrastructure",
+    "employees": 600,
+    "hq_city": "Lisbon",
+    "country": "PT",
+    "founded": 2022,
+    "tech_stack": [
+      "BigQuery",
+      "Dataform"
+    ],
+    "funding_stage": "Series B",
+    "signal": {
+      "type": "expansion",
+      "detail": "Lumennest opened a new office in Dublin",
+      "month": "2026-09"
+    },
+    "pain_point": "slow month-end reporting",
+    "decision_maker": {
+      "name": "Femi Lopez",
+      "title": "Head of Analytics"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-16",
+    "name": "Juniperledger",
+    "domain": "juniperledger.test",
+    "industry": "Healthcare",
+    "description": "patient engagement platform",
+    "employees": 950,
+    "hq_city": "Manchester",
+    "country": "GB",
+    "founded": 2011,
+    "tech_stack": [
+      "Snowflake",
+      "Fivetran",
+      "Looker"
+    ],
+    "funding_stage": "Bootstrapped",
+    "signal": {
+      "type": "funding",
+      "detail": "Juniperledger raised a Series B round of $8M",
+      "month": "2026-11"
+    },
+    "pain_point": "slow month-end reporting",
+    "decision_maker": {
+      "name": "Elena Alvarez",
+      "title": "Head of Analytics"
+    },
+    "tier": "C"
+  },
+  {
+    "id": "co-17",
+    "name": "Atlasworks",
+    "domain": "atlasworks.test",
+    "industry": "B2B SaaS",
+    "description": "procurement platform",
+    "employees": 210,
+    "hq_city": "Lisbon",
+    "country": "PT",
+    "founded": 2020,
+    "tech_stack": [
+      "Snowflake",
+      "dbt",
+      "Airflow"
+    ],
+    "funding_stage": "Series B",
+    "signal": {
+      "type": "incident",
+      "detail": "Atlasworks apologised for a reporting outage that delayed customer invoices",
+      "month": "2026-10"
+    },
+    "pain_point": "slow month-end reporting",
+    "decision_maker": {
+      "name": "Maya Lopez",
+      "title": "Director of Data Engineering"
+    },
+    "tier": "A"
+  },
+  {
+    "id": "co-18",
+    "name": "Beaconpath",
+    "domain": "beaconpath.test",
+    "industry": "B2B SaaS",
+    "description": "procurement platform",
+    "employees": 25,
+    "hq_city": "Amsterdam",
+    "country": "NL",
+    "founded": 2008,
+    "tech_stack": [
+      "Postgres",
+      "Metabase"
+    ],
+    "funding_stage": "Seed",
+    "signal": {
+      "type": "hiring",
+      "detail": "Beaconpath is hiring a Senior Data Engineer",
+      "month": "2026-11"
+    },
+    "pain_point": "slow month-end reporting",
+    "decision_maker": {
+      "name": "Hugo Costa",
+      "title": "Head of Analytics"
+    },
+    "tier": "C"
+  },
+  {
+    "id": "co-19",
+    "name": "Cobaltgrid",
+    "domain": "cobaltgrid.test",
+    "industry": "E-commerce",
+    "description": "D2C apparel brand",
+    "employees": 40,
+    "hq_city": "Berlin",
+    "country": "DE",
+    "founded": 2010,
+    "tech_stack": [
+      "Snowflake",
+      "dbt",
+      "Airflow"
+    ],
+    "funding_stage": "Bootstrapped",
+    "signal": {
+      "type": "hiring",
+      "detail": "Cobaltgrid is hiring a Data Platform Lead",
+      "month": "2026-09"
+    },
+    "pain_point": "slow month-end reporting",
+    "decision_maker": {
+      "name": "Dev Fischer",
+      "title": "VP Data"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-20",
+    "name": "Fernmetrics",
+    "domain": "fernmetrics.test",
+    "industry": "Logistics",
+    "description": "last-mile delivery",
+    "employees": 90,
+    "hq_city": "Amsterdam",
+    "country": "NL",
+    "founded": 2016,
+    "tech_stack": [
+      "Snowflake",
+      "dbt",
+      "Airflow"
+    ],
+    "funding_stage": "Seed",
+    "signal": {
+      "type": "hiring",
+      "detail": "Fernmetrics is hiring a Senior Data Engineer",
+      "month": "2026-09"
+    },
+    "pain_point": "manual CSV exports between tools",
+    "decision_maker": {
+      "name": "Jonah Alvarez",
+      "title": "COO"
+    },
+    "tier": "A"
+  },
+  {
+    "id": "co-21",
+    "name": "Brightmetrics",
+    "domain": "brightmetrics.test",
+    "industry": "B2B SaaS",
+    "description": "HR software",
+    "employees": 90,
+    "hq_city": "Austin",
+    "country": "US",
+    "founded": 2008,
+    "tech_stack": [
+      "Databricks",
+      "Spark",
+      "dbt"
+    ],
+    "funding_stage": "Series B",
+    "signal": {
+      "type": "funding",
+      "detail": "Brightmetrics raised a Series B round of $15M",
+      "month": "2026-09"
+    },
+    "pain_point": "data pipelines break silently",
+    "decision_maker": {
+      "name": "Chloe Novak",
+      "title": "VP Data"
+    },
+    "tier": "A"
+  },
+  {
+    "id": "co-22",
+    "name": "Northloom",
+    "domain": "northloom.test",
+    "industry": "B2B SaaS",
+    "description": "field service app",
+    "employees": 950,
+    "hq_city": "Leeds",
+    "country": "GB",
+    "founded": 2008,
+    "tech_stack": [
+      "Snowflake",
+      "Fivetran",
+      "Looker"
+    ],
+    "funding_stage": "Private equity backed",
+    "signal": {
+      "type": "launch",
+      "detail": "Northloom launched a self-serve analytics portal",
+      "month": "2026-10"
+    },
+    "pain_point": "data pipelines break silently",
+    "decision_maker": {
+      "name": "Ben Eze",
+      "title": "Director of Data Engineering"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-23",
+    "name": "Quillforge",
+    "domain": "quillforge.test",
+    "industry": "B2B SaaS",
+    "description": "procurement platform",
+    "employees": 3200,
+    "hq_city": "Toronto",
+    "country": "CA",
+    "founded": 2019,
+    "tech_stack": [
+      "Redshift",
+      "Airflow",
+      "Looker"
+    ],
+    "funding_stage": "Series C",
+    "signal": {
+      "type": "launch",
+      "detail": "Quillforge launched an API for partners",
+      "month": "2026-09"
+    },
+    "pain_point": "slow month-end reporting",
+    "decision_maker": {
+      "name": "Grace Fischer",
+      "title": "CTO"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-24",
+    "name": "Harborflow",
+    "domain": "harborflow.test",
+    "industry": "Logistics",
+    "description": "last-mile delivery",
+    "employees": 950,
+    "hq_city": "Austin",
+    "country": "US",
+    "founded": 2020,
+    "tech_stack": [
+      "Postgres",
+      "Metabase"
+    ],
+    "funding_stage": "Series A",
+    "signal": {
+      "type": "launch",
+      "detail": "Harborflow launched a self-serve analytics portal",
+      "month": "2026-09"
+    },
+    "pain_point": "manual CSV exports between tools",
+    "decision_maker": {
+      "name": "Hugo Alvarez",
+      "title": "COO"
+    },
+    "tier": "D"
+  },
+  {
+    "id": "co-25",
+    "name": "Cinderstack",
+    "domain": "cinderstack.test",
+    "industry": "B2B SaaS",
+    "description": "procurement platform",
+    "employees": 950,
+    "hq_city": "Chicago",
+    "country": "US",
+    "founded": 2019,
+    "tech_stack": [
+      "MySQL",
+      "Excel"
+    ],
+    "funding_stage": "Bootstrapped",
+    "signal": {
+      "type": "funding",
+      "detail": "Cinderstack raised a Series C round of $65M",
+      "month": "2026-11"
+    },
+    "pain_point": "manual CSV exports between tools",
+    "decision_maker": {
+      "name": "Elena Alvarez",
+      "title": "VP Data"
+    },
+    "tier": "C"
+  },
+  {
+    "id": "co-26",
+    "name": "Maplenest",
+    "domain": "maplenest.test",
+    "industry": "Healthcare",
+    "description": "patient engagement platform",
+    "employees": 3200,
+    "hq_city": "Dublin",
+    "country": "IE",
+    "founded": 2017,
+    "tech_stack": [
+      "Snowflake",
+      "Fivetran",
+      "Looker"
+    ],
+    "funding_stage": "Seed",
+    "signal": {
+      "type": "launch",
+      "detail": "Maplenest launched a self-serve analytics portal",
+      "month": "2026-10"
+    },
+    "pain_point": "no owner for data quality",
+    "decision_maker": {
+      "name": "Liam Fischer",
+      "title": "CTO"
+    },
+    "tier": "D"
+  },
+  {
+    "id": "co-27",
+    "name": "Signalledger",
+    "domain": "signalledger.test",
+    "industry": "Manufacturing",
+    "description": "industrial sensors",
+    "employees": 1400,
+    "hq_city": "Lisbon",
+    "country": "PT",
+    "founded": 2015,
+    "tech_stack": [
+      "Databricks",
+      "Spark",
+      "dbt"
+    ],
+    "funding_stage": "Series A",
+    "signal": {
+      "type": "hiring",
+      "detail": "Signalledger is hiring a Senior Data Engineer",
+      "month": "2026-11"
+    },
+    "pain_point": "no owner for data quality",
+    "decision_maker": {
+      "name": "Elena Brennan",
+      "title": "Head of Analytics"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-28",
+    "name": "Emberworks",
+    "domain": "emberworks.test",
+    "industry": "Logistics",
+    "description": "freight visibility",
+    "employees": 320,
+    "hq_city": "Chicago",
+    "country": "US",
+    "founded": 2018,
+    "tech_stack": [
+      "Snowflake",
+      "dbt",
+      "Airflow"
+    ],
+    "funding_stage": "Private equity backed",
+    "signal": {
+      "type": "incident",
+      "detail": "Emberworks apologised for a reporting outage that delayed customer invoices",
+      "month": "2026-09"
+    },
+    "pain_point": "no owner for data quality",
+    "decision_maker": {
+      "name": "Liam Novak",
+      "title": "CTO"
+    },
+    "tier": "A"
+  },
+  {
+    "id": "co-29",
+    "name": "Tidalpath",
+    "domain": "tidalpath.test",
+    "industry": "Healthcare",
+    "description": "clinic scheduling software",
+    "employees": 90,
+    "hq_city": "Lisbon",
+    "country": "PT",
+    "founded": 2014,
+    "tech_stack": [
+      "MySQL",
+      "Excel"
+    ],
+    "funding_stage": "Series C",
+    "signal": {
+      "type": "funding",
+      "detail": "Tidalpath raised a Series B round of $8M",
+      "month": "2026-11"
+    },
+    "pain_point": "dashboards disagree with finance numbers",
+    "decision_maker": {
+      "name": "Grace Haddad",
+      "title": "Head of Analytics"
+    },
+    "tier": "C"
+  },
+  {
+    "id": "co-30",
+    "name": "Granitegrid",
+    "domain": "granitegrid.test",
+    "industry": "Fintech",
+    "description": "payments infrastructure",
+    "employees": 320,
+    "hq_city": "Dublin",
+    "country": "IE",
+    "founded": 2010,
+    "tech_stack": [
+      "Snowflake",
+      "Fivetran",
+      "Looker"
+    ],
+    "funding_stage": "Series A",
+    "signal": {
+      "type": "incident",
+      "detail": "Granitegrid apologised for a reporting outage that delayed customer invoices",
+      "month": "2026-11"
+    },
+    "pain_point": "no owner for data quality",
+    "decision_maker": {
+      "name": "Kira Moreau",
+      "title": "Head of Analytics"
+    },
+    "tier": "A"
+  },
+  {
+    "id": "co-31",
+    "name": "Coppermetrics",
+    "domain": "coppermetrics.test",
+    "industry": "Fintech",
+    "description": "expense management",
+    "employees": 600,
+    "hq_city": "Toronto",
+    "country": "CA",
+    "founded": 2014,
+    "tech_stack": [
+      "Snowflake",
+      "dbt",
+      "Airflow"
+    ],
+    "funding_stage": "Series A",
+    "signal": {
+      "type": "funding",
+      "detail": "Coppermetrics raised a Series C round of $40M",
+      "month": "2026-10"
+    },
+    "pain_point": "dashboards disagree with finance numbers",
+    "decision_maker": {
+      "name": "Omar Fischer",
+      "title": "Head of Analytics"
+    },
+    "tier": "A"
+  },
+  {
+    "id": "co-32",
+    "name": "Orbitloom",
+    "domain": "orbitloom.test",
+    "industry": "Healthcare",
+    "description": "clinic scheduling software",
+    "employees": 600,
+    "hq_city": "Chicago",
+    "country": "US",
+    "founded": 2016,
+    "tech_stack": [
+      "Databricks",
+      "Spark",
+      "dbt"
+    ],
+    "funding_stage": "Seed",
+    "signal": {
+      "type": "expansion",
+      "detail": "Orbitloom opened a new office in Lisbon",
+      "month": "2026-11"
+    },
+    "pain_point": "data pipelines break silently",
+    "decision_maker": {
+      "name": "Dev Lopez",
+      "title": "COO"
+    },
+    "tier": "C"
+  },
+  {
+    "id": "co-33",
+    "name": "Willowforge",
+    "domain": "willowforge.test",
+    "industry": "Logistics",
+    "description": "last-mile delivery",
+    "employees": 65,
+    "hq_city": "Austin",
+    "country": "US",
+    "founded": 2012,
+    "tech_stack": [
+      "BigQuery",
+      "dbt",
+      "Fivetran"
+    ],
+    "funding_stage": "Series B",
+    "signal": {
+      "type": "funding",
+      "detail": "Willowforge raised a Series B round of $65M",
+      "month": "2026-09"
+    },
+    "pain_point": "dashboards disagree with finance numbers",
+    "decision_maker": {
+      "name": "Dev Moreau",
+      "title": "Director of Data Engineering"
+    },
+    "tier": "A"
+  },
+  {
+    "id": "co-34",
+    "name": "Summitflow",
+    "domain": "summitflow.test",
+    "industry": "Fintech",
+    "description": "expense management",
+    "employees": 950,
+    "hq_city": "Dublin",
+    "country": "IE",
+    "founded": 2014,
+    "tech_stack": [
+      "Databricks",
+      "Spark",
+      "dbt"
+    ],
+    "funding_stage": "Private equity backed",
+    "signal": {
+      "type": "hiring",
+      "detail": "Summitflow is hiring a Head of Data",
+      "month": "2026-09"
+    },
+    "pain_point": "data pipelines break silently",
+    "decision_maker": {
+      "name": "Jonah Garcia",
+      "title": "VP Data"
+    },
+    "tier": "A"
+  },
+  {
+    "id": "co-35",
+    "name": "Lumenstack",
+    "domain": "lumenstack.test",
+    "industry": "Logistics",
+    "description": "freight visibility",
+    "employees": 25,
+    "hq_city": "Manchester",
+    "country": "GB",
+    "founded": 2021,
+    "tech_stack": [
+      "Redshift",
+      "Airflow",
+      "Looker"
+    ],
+    "funding_stage": "Series B",
+    "signal": {
+      "type": "funding",
+      "detail": "Lumenstack raised a Series C round of $40M",
+      "month": "2026-10"
+    },
+    "pain_point": "manual CSV exports between tools",
+    "decision_maker": {
+      "name": "Liam Lopez",
+      "title": "Director of Data Engineering"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-36",
+    "name": "Junipernest",
+    "domain": "junipernest.test",
+    "industry": "Manufacturing",
+    "description": "industrial sensors",
+    "employees": 210,
+    "hq_city": "Amsterdam",
+    "country": "NL",
+    "founded": 2019,
+    "tech_stack": [
+      "Snowflake",
+      "dbt",
+      "Airflow"
+    ],
+    "funding_stage": "Private equity backed",
+    "signal": {
+      "type": "launch",
+      "detail": "Junipernest launched real-time dashboards for customers",
+      "month": "2026-11"
+    },
+    "pain_point": "manual CSV exports between tools",
+    "decision_maker": {
+      "name": "Chloe Ivanova",
+      "title": "CTO"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-37",
+    "name": "Atlasledger",
+    "domain": "atlasledger.test",
+    "industry": "Healthcare",
+    "description": "patient engagement platform",
+    "employees": 65,
+    "hq_city": "Lisbon",
+    "country": "PT",
+    "founded": 2008,
+    "tech_stack": [
+      "Redshift",
+      "Airflow",
+      "Looker"
+    ],
+    "funding_stage": "Series A",
+    "signal": {
+      "type": "launch",
+      "detail": "Atlasledger launched real-time dashboards for customers",
+      "month": "2026-11"
+    },
+    "pain_point": "manual CSV exports between tools",
+    "decision_maker": {
+      "name": "Omar Dubois",
+      "title": "Head of Analytics"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-38",
+    "name": "Beaconworks",
+    "domain": "beaconworks.test",
+    "industry": "B2B SaaS",
+    "description": "HR software",
+    "employees": 950,
+    "hq_city": "Austin",
+    "country": "US",
+    "founded": 2017,
+    "tech_stack": [
+      "Snowflake",
+      "dbt",
+      "Airflow"
+    ],
+    "funding_stage": "Series C",
+    "signal": {
+      "type": "launch",
+      "detail": "Beaconworks launched an API for partners",
+      "month": "2026-10"
+    },
+    "pain_point": "dashboards disagree with finance numbers",
+    "decision_maker": {
+      "name": "Kira Costa",
+      "title": "VP Data"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-39",
+    "name": "Cobaltpath",
+    "domain": "cobaltpath.test",
+    "industry": "Manufacturing",
+    "description": "contract manufacturing",
+    "employees": 320,
+    "hq_city": "Berlin",
+    "country": "DE",
+    "founded": 2014,
+    "tech_stack": [
+      "BigQuery",
+      "dbt",
+      "Fivetran"
+    ],
+    "funding_stage": "Series C",
+    "signal": {
+      "type": "incident",
+      "detail": "Cobaltpath apologised for a reporting outage that delayed customer invoices",
+      "month": "2026-11"
+    },
+    "pain_point": "manual CSV exports between tools",
+    "decision_maker": {
+      "name": "Grace Brennan",
+      "title": "CTO"
+    },
+    "tier": "B"
+  },
+  {
+    "id": "co-40",
+    "name": "Ferngrid",
+    "domain": "ferngrid.test",
+    "industry": "B2B SaaS",
+    "description": "procurement platform",
+    "employees": 1400,
+    "hq_city": "Toronto",
+    "country": "CA",
+    "founded": 2022,
+    "tech_stack": [
+      "Postgres",
+      "Metabase"
+    ],
+    "funding_stage": "Private equity backed",
+    "signal": {
+      "type": "launch",
+      "detail": "Ferngrid launched an API for partners",
+      "month": "2026-09"
+    },
+    "pain_point": "dashboards disagree with finance numbers",
+    "decision_maker": {
+      "name": "Femi Costa",
+      "title": "Head of Analytics"
+    },
+    "tier": "C"
+  }
+]
