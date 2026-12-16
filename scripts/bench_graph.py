@@ -73,8 +73,9 @@ def main() -> None:
             t1 = time.perf_counter()
             graph.invoke(Command(resume=[{"domain": r["lead"]["domain"], "action": "approve"} for r in drafts]), cfg)
             resume.append(time.perf_counter() - t1)
+            per_lead_ms = timings[-1] / len(leads) * 1000
             print(
-                f"run {i}: {len(leads)} leads to review in {timings[-1]:.2f} s ({timings[-1] / len(leads) * 1000:.0f} ms per lead), "
+                f"run {i}: {len(leads)} leads to review in {timings[-1]:.2f} s ({per_lead_ms:.0f} ms per lead), "
                 f"review+send {resume[-1] * 1000:.0f} ms, drafts {len(drafts)}"
             )
         first, rest = timings[0], timings[1:] or timings
