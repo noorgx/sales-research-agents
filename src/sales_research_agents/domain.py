@@ -79,13 +79,32 @@ class ReviewDecision(BaseModel):
     note: str | None = Field(default=None, description="Why the reviewer changed or rejected it; kept as style memory")
 
 
-def check_draft(draft: Draft, profile: CompanyProfile) -> list[str]:
+TITLE_WORDS = {"ceo", "cto", "coo", "cfo", "vp", "head", "director", "chief", "officer", "company", "team", "founder"}
+CALL_LENGTHS = {"10", "15", "20", "30"}
+
+
+def person_name_problem(name: str, company: str | None) -> str | None:
+    """A greeting needs a real first name, not the company or a job title."""
+    words = name.replace(",", " ").split()
+    if len(words) < 2:
+        return f"decision maker '{name}' is not a full name"
+    if company and words[0].lower() == company.lower():
+        return f"decision maker '{name}' is the company name"
+    if {w.lower().strip(".") for w in words} & TITLE_WORDS:
+        return f"decision maker '{name}' looks like a job title"
+    return None
+
+
+def check_draft(draft: Draft, profile: CompanyProfile, company: str | None = None) -> list[str]:
     """Deterministic guardrails run before a human sees the draft."""
     issues: list[str] = []
     words = len(draft.body.split())
     if words < 60 or words > 140:
         issues.append(f"body has {words} words, expected 60 to 140")
-    if profile.decision_maker.name.split()[0].lower() not in draft.body.lower():
+    problem = person_name_problem(profile.decision_maker.name, company)
+    if problem:
+        issues.append(problem)
+    elif profile.decision_maker.name.split()[0].lower() not in draft.body.lower():
         issues.append("does not address the decision maker by first name")
     signal_terms = {w.lower().strip(".,") for w in profile.signal_detail.split() if len(w) > 5}
     if profile.signal_type != "none" and not any(t in draft.body.lower() for t in signal_terms):
@@ -94,6 +113,14 @@ def check_draft(draft: Draft, profile: CompanyProfile) -> list[str]:
         issues.append("no question as a call to action")
     if re.search(r"\[[^\]]*\]|\{[^}]*\}", draft.body):
         issues.append("contains a placeholder like [Your Name]")
+    # Every number in the email must come from the current profile (stale or invented figures fail).
+    known = (
+        {str(profile.employees), f"{profile.employees:,}"} | set(re.findall(r"\d[\d,.]*", profile.signal_detail)) | CALL_LENGTHS
+    )
+    for number in re.findall(r"\b\d[\d,]*\b", draft.body + " " + draft.subject):
+        if number not in known and not (len(number) == 4 and number.startswith("20")):  # years are fine
+            issues.append(f"mentions {number}, which is not in the profile")
+            break
     for banned in ("leverage", "synergy", "game-changer", "revolutionize", "\u2014"):
         if banned in draft.body.lower():
             issues.append(f"contains '{banned}'")

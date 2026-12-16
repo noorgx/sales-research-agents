@@ -70,20 +70,21 @@ def write(
     prompts: PromptSet,
     style_notes: list[str],
     max_revisions: int = 1,
+    company: str | None = None,
 ) -> tuple[Draft, list[str], list[Usage]]:
     style = ("Reviewer preferences from earlier drafts:\n" + "\n".join(f"- {n}" for n in style_notes)) if style_notes else ""
     system, user = prompts.render("write", profile=profile_text(profile), tier=tier, style=style)
     usages: list[Usage] = []
     draft, usage = llm.structured("write", system, user, Draft)
     usages.append(usage)
-    issues = check_draft(draft, profile)
+    issues = check_draft(draft, profile, company)
     for _ in range(max_revisions):
         if not issues:
             break
         fix = user + "\n\nYour previous draft:\n" + draft.body + "\n\nFix these problems:\n" + "\n".join(f"- {i}" for i in issues)
         draft, usage = llm.structured("write_revision", system, fix, Draft)
         usages.append(usage)
-        issues = check_draft(draft, profile)
+        issues = check_draft(draft, profile, company)
     return draft, issues, usages
 
 

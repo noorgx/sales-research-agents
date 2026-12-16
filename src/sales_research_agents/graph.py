@@ -138,7 +138,9 @@ def build_graph(deps: Deps, checkpointer: Any = None):
             if result.score.tier in ("A", "B"):
                 guard()
                 style = [item.value["note"] for item in deps.store.search(("style",), limit=5)]
-                result.draft, result.draft_issues, us = agents.write(result.profile, result.score.tier, deps.llm, prompts, style)
+                result.draft, result.draft_issues, us = agents.write(
+                    result.profile, result.score.tier, deps.llm, prompts, style, company=lead.company
+                )
                 for x in us:
                     charge(x)
         except (LLMError, BudgetExceeded) as e:

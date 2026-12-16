@@ -43,3 +43,20 @@ def test_cost_and_budget():
     ledger.add(Usage("qwen3:4b", "write", input_tokens=10_000, output_tokens=10_000))
     assert ledger.by_step()["write"]["usd"] == 0  # local model is free per token
     assert ledger.remaining() > 0
+
+
+def test_company_or_title_as_decision_maker_is_flagged():
+    for bad, expected in [
+        ("Brightloom, Company", "company name"),
+        ("CEO, Chief Executive Officer", "job title"),
+        ("Maya", "full name"),
+    ]:
+        profile = PROFILE.model_copy(update={"decision_maker": Person(name=bad, title="x")})
+        assert any(expected in i for i in check_draft(Draft(subject="x", body=GOOD), profile, company="Brightloom")), bad
+
+
+def test_numbers_must_come_from_the_profile():
+    stale = GOOD.replace("which usually means", "after growing to 106 employees, which usually means")
+    assert any("106" in i for i in check_draft(Draft(subject="x", body=stale), PROFILE))
+    current = GOOD.replace("which usually means", "with 140 people today, which usually means")
+    assert check_draft(Draft(subject="Your new Head of Data", body=current), PROFILE) == []

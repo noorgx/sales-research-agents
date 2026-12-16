@@ -22,7 +22,8 @@ from sales_research_agents.outbox import MemoryOutbox
 from sales_research_agents.tools import CorpusWeb
 
 ROOT = Path(__file__).resolve().parent.parent
-DSN = "postgresql://sra:sra_local_only@127.0.0.1:54450/sra"
+# Its own database: the stand-in profiles must never reach the app's account memory.
+DSN = "postgresql://sra:sra_local_only@127.0.0.1:54450/sra_bench"
 TRUTH = {c["name"]: c for c in json.loads((ROOT / "corpus/companies.json").read_text(encoding="utf-8"))}
 
 
@@ -57,6 +58,11 @@ def main() -> None:
     runs = int(sys.argv[1]) if len(sys.argv) > 1 else 5
     web = CorpusWeb(ROOT / "corpus")
     leads = [{"company": c["name"], "domain": c["domain"]} for c in TRUTH.values()]
+    import psycopg
+
+    with psycopg.connect(DSN.rsplit("/", 1)[0] + "/sra", autocommit=True) as admin:
+        if not admin.execute("SELECT 1 FROM pg_database WHERE datname = 'sra_bench'").fetchone():
+            admin.execute("CREATE DATABASE sra_bench")
     with PostgresSaver.from_conn_string(DSN) as cp, PostgresStore.from_conn_string(DSN) as store:
         cp.setup()
         store.setup()

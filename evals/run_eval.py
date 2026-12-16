@@ -32,6 +32,7 @@ from sales_research_agents.llm import ClaudeLLM, LLMError, OllamaLLM, ReplayLLM 
 from sales_research_agents.tools import CorpusWeb  # noqa: E402
 
 TIERS = "ABCD"
+NAMES = {c["id"]: c["name"] for c in json.loads((ROOT / "corpus/companies.json").read_text(encoding="utf-8"))}
 
 
 def norm(s: str) -> str:
@@ -169,11 +170,12 @@ def main() -> None:
                 )
             else:
                 profile = CompanyProfile.model_validate(case["profile"])
-                draft, issues, us = agents.write(profile, case["tier"], llm, ps, style_notes=[], max_revisions=0)
+                company = NAMES[case["company_id"]]
+                draft, issues, us = agents.write(profile, case["tier"], llm, ps, style_notes=[], max_revisions=0, company=company)
                 for u in us:
                     charge(u)
-                checks = 7  # number of guardrail checks in check_draft
-                out["score"], out["issues"] = max(0.0, 1 - len(check_draft(draft, profile)) / checks), issues
+                checks = 8  # kinds of guardrail checks in check_draft
+                out["score"], out["issues"] = max(0.0, 1 - len(check_draft(draft, profile, company)) / checks), issues
         except LLMError as e:
             out["score"], out["error"] = 0.0, str(e)[:200]
         out["seconds"] = round(time.perf_counter() - t0, 2)
