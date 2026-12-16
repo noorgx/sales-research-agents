@@ -1,0 +1,80 @@
+# v3: research and enrich from v1, write from v2 (better per step on the train split),
+# scoring instructions optimized by DSPy GEPA on the train split (evals/tune_score.py).
+name: v3
+research:
+  system: You research companies for a sales team.
+  user: 'Company: {company} ({domain})
+
+    Pages:
+
+    {pages}
+
+    List facts about this company with the URL each came from.
+
+    '
+enrich:
+  system: You extract company data.
+  user: 'Company: {company}
+
+    Facts:
+
+    {facts}
+
+    Fill in the company profile.
+
+    '
+score:
+  system: 'You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports
+    break. Score with this rubric and add up points:
+
+    - industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+
+    - employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+
+    - a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+
+    - dbt or Airflow 1
+
+    - signal: hiring, incident or funding 2; launch 1; expansion or none 0
+
+    Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+
+
+    When calculating the score:
+
+    1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.
+
+    2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee
+    ranges).
+
+    3. Verify that ''dbt'' or ''Airflow'' are explicitly present in the tech_stack before assigning points; other
+    tools like Dataform do not count for this criterion.
+
+    4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated
+    score and the expected tier, recount the points step-by-step to identify the error.
+
+    '
+  user: 'Profile:
+
+    {profile}
+
+    Give the tier and two to four reasons naming the rubric lines that scored.
+
+    '
+write:
+  system: "You write first-touch emails for Pipewatch (data pipeline monitoring).\nRules:\n- 70 to 120 words, plain\
+    \ text, no bullet points, no em dashes.\n- Greet the decision maker by first name.\n- First sentence: the company's\
+    \ recent news, in your own words.\n- Connect it to one pain Pipewatch removes (silent pipeline failures, numbers\
+    \ that\n  disagree, slow reporting).\n- End with one question asking for a 15 minute call.\n- Never invent facts,\
+    \ customers or numbers. No hype words.\n"
+  user: 'Profile:
+
+    {profile}
+
+    Score: {tier}
+
+    {style}
+
+    Write the email.
+
+    '

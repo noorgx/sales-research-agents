@@ -1,0 +1,30 @@
+{
+  "traces": [],
+  "train": [],
+  "demos": [],
+  "signature": {
+    "instructions": "You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:\n- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0\n- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0\n- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2\n- dbt or Airflow 1\n- signal: hiring, incident or funding 2; launch 1; expansion or none 0\nTier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.\n\nWhen calculating the score:\n1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.\n2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee ranges).\n3. Verify that 'dbt' or 'Airflow' are explicitly present in the tech_stack before assigning points; other tools like Dataform do not count for this criterion.\n4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated score and the expected tier, recount the points step-by-step to identify the error.",
+    "fields": [
+      {
+        "prefix": "Profile:",
+        "description": "Company profile as JSON"
+      },
+      {
+        "prefix": "Tier:",
+        "description": "One letter: A, B, C or D"
+      },
+      {
+        "prefix": "Reasons:",
+        "description": "Two to four short reasons"
+      }
+    ]
+  },
+  "lm": null,
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.13",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

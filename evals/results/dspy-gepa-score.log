@@ -1,0 +1,775 @@
+2026/12/16 02:48:05 INFO dspy.teleprompt.gepa.gepa: Running GEPA for approx 200 metric calls of the program. This amounts to 10.00 full evals on the train+val set.
+2026/12/16 02:48:05 INFO dspy.teleprompt.gepa.gepa: Using 6 examples for tracking Pareto scores.
+2026/12/16 02:48:12 INFO dspy.teleprompt.gepa.gepa: Iteration 0: Base program full valset score: 0.75 over 6 / 6 examples
+GEPA Optimization:   3%|3         | 6/200 [00:06<03:15,  1.01s/rollouts]
+2026/12/16 02:48:14 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Selected program 0 score: 0.75
+2026/12/16 02:48:14 INFO dspy.teleprompt.gepa.gepa: Iteration 1: All subsample scores perfect for parent 0. Skipping.
+2026/12/16 02:48:14 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Reflective mutation did not propose a new candidate
+2026/12/16 02:48:17 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Selected program 0 score: 0.75
+2026/12/16 02:48:21 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- Industry: B2B SaaS or Fintech = 2 points; E-commerce or Logistics = 1 point; other = 0 points.
+- Employees: 50 to 800 employees = 2 points; 20 to 49 employees OR 801 to 2000 employees = 1 point; else = 0 points.
+- Cloud Warehouse (Snowflake, BigQuery, Databricks, Redshift) = 2 points.
+- Data Tools (dbt or Airflow) = 1 point each.
+- Signal: Hiring, Incident, or Funding = 2 points; Launch = 1 point; Expansion or none = 0 points.
+Tier Classification:
+- Tier A: 8 or more points
+- Tier B: 6 or 7 points
+- Tier C: 4 or 5 points
+- Tier D: Below 4 points
+Important Notes:
+- Ensure you strictly follow the rubric to calculate the total score.
+- Double-check employee ranges and signal types to avoid misclassification.
+- If a lead has multiple data tools (e.g., dbt AND Airflow), assign 1 point for each tool separately.
+- Provide the tier classification along with a breakdown of how points were calculated for each criterion.
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.01s/it]
+Average Metric: 2.00 / 2 (100.0%):  33%|###3      | 1/3 [00:02<00:02,  1.01s/it]
+Average Metric: 2.00 / 2 (100.0%):  67%|######6   | 2/3 [00:02<00:01,  1.14s/it]
+Average Metric: 2.50 / 3 (83.3%):  67%|######6   | 2/3 [00:03<00:01,  1.14s/it] 
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:03<00:00,  1.04s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:03<00:00,  1.06s/it]2026/12/16 02:48:24 INFO dspy.evaluate.evaluate: Average Metric: 2.5 / 3 (83.3%)
+Average Metric: 0.50 / 1 (50.0%):  17%|#6        | 1/6 [00:01<00:05,  1.15s/it]
+Average Metric: 1.50 / 2 (75.0%):  17%|#6        | 1/6 [00:02<00:05,  1.15s/it]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 2/6 [00:02<00:04,  1.19s/it]
+Average Metric: 2.00 / 3 (66.7%):  33%|###3      | 2/6 [00:03<00:04,  1.19s/it]
+Average Metric: 2.00 / 3 (66.7%):  50%|#####     | 3/6 [00:03<00:03,  1.27s/it]
+Average Metric: 2.50 / 4 (62.5%):  50%|#####     | 3/6 [00:05<00:03,  1.27s/it]
+Average Metric: 2.50 / 4 (62.5%):  67%|######6   | 4/6 [00:05<00:03,  1.56s/it]
+Average Metric: 3.00 / 5 (60.0%):  67%|######6   | 4/6 [00:07<00:03,  1.56s/it]
+Average Metric: 3.00 / 5 (60.0%):  83%|########3 | 5/6 [00:07<00:01,  1.49s/it]
+Average Metric: 4.00 / 6 (66.7%):  83%|########3 | 5/6 [00:08<00:01,  1.49s/it]
+Average Metric: 4.00 / 6 (66.7%): 100%|##########| 6/6 [00:08<00:00,  1.31s/it]
+Average Metric: 4.00 / 6 (66.7%): 100%|##########| 6/6 [00:08<00:00,  1.35s/it]2026/12/16 02:48:32 INFO dspy.evaluate.evaluate: Average Metric: 4.0 / 6 (66.7%)
+2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Accepted candidate (subsample score 2.0 -> 2.5); running full eval.
+2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Valset score for new program: 0.6666666666666666 (coverage 6 / 6)
+2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Val aggregate for new program: 0.6666666666666666
+2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Individual valset scores for new program: {0: 0.5, 1: 0.5, 2: 1.0, 3: 0.5, 4: 1.0, 5: 0.5}
+2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 2: New valset pareto front scores: {0: 0.5, 1: 1.0, 2: 1.0, 3: 0.5, 4: 1.0, 5: 0.5}
+2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Valset pareto front aggregate score: 0.75
+2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Updated valset pareto front programs: {0: {0, 1}, 1: {0}, 2: {0, 1}, 3: {0, 1}, 4: {0, 1}, 5: {0, 1}}
+2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Best valset aggregate score so far: 0.75
+2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Best program as per aggregate score on valset: 0
+2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Best score on valset: 0.75
+2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Linear pareto front program index: 0
+2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 2: New program candidate index: 1
+GEPA Optimization:  10%|#         | 21/200 [00:26<03:59,  1.34s/rollouts]2026/12/16 02:48:32 INFO dspy.teleprompt.gepa.gepa: Iteration 3: No merge candidates found
+Average Metric: 0.50 / 1 (50.0%):  33%|###3      | 1/3 [00:01<00:02,  1.22s/it]
+Average Metric: 1.00 / 2 (50.0%):  33%|###3      | 1/3 [00:02<00:02,  1.22s/it]
+Average Metric: 1.00 / 2 (50.0%):  67%|######6   | 2/3 [00:02<00:01,  1.04s/it]
+Average Metric: 2.00 / 3 (66.7%):  67%|######6   | 2/3 [00:03<00:01,  1.04s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:03<00:00,  1.01s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:03<00:00,  1.03s/it]2026/12/16 02:48:35 INFO dspy.evaluate.evaluate: Average Metric: 2.0 / 3 (66.7%)
+2026/12/16 02:48:35 INFO dspy.teleprompt.gepa.gepa: Iteration 3: Selected program 0 score: 0.75
+2026/12/16 02:48:39 INFO dspy.teleprompt.gepa.gepa: Iteration 3: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score each lead using the following rubric and sum the points to determine their tier:
+**Scoring Rubric:**
+- **Industry**: B2B SaaS or Fintech = 2 points; E-commerce or Logistics = 1 point; Other = 0 points.
+- **Employees**: 50 to 800 employees = 2 points; 20 to 49 employees OR 801 to 2000 employees = 1 point; All other ranges = 0 points.
+- **Cloud Warehouse**: Presence of Snowflake, BigQuery, Databricks, or Redshift = 2 points.
+- **Data Tools**: Usage of dbt or Airflow = 1 point.
+- **Signal Type**: Hiring, incident, or funding = 2 points; Launch = 1 point; Expansion or none = 0 points.
+**Tier Classification:**
+- Tier A: 8 or more points
+- Tier B: 6 or 7 points
+- Tier C: 4 or 5 points
+- Tier D: Below 4 points
+When processing a lead profile, carefully recount the points based on the rubric above. If the calculated score does not match the expected tier (as indicated by feedback in future interactions), re-evaluate each criterion strictly according to the rubric definitions.
+Average Metric: 0.50 / 1 (50.0%):  33%|###3      | 1/3 [00:01<00:02,  1.36s/it]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:02<00:02,  1.36s/it]
+Average Metric: 1.50 / 2 (75.0%):  67%|######6   | 2/3 [00:02<00:01,  1.28s/it]
+Average Metric: 2.00 / 3 (66.7%):  67%|######6   | 2/3 [00:08<00:01,  1.28s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:08<00:00,  3.49s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:08<00:00,  2.90s/it]2026/12/16 02:48:48 INFO dspy.evaluate.evaluate: Average Metric: 2.0 / 3 (66.7%)
+2026/12/16 02:48:48 INFO dspy.teleprompt.gepa.gepa: Iteration 3: New subsample score 2.0 is not better than old score 2.0, skipping
+GEPA Optimization:  14%|#3        | 27/200 [00:42<05:03,  1.75s/rollouts]
+Average Metric: 0.50 / 1 (50.0%):  33%|###3      | 1/3 [00:01<00:02,  1.02s/it]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:01<00:02,  1.02s/it]
+2026/12/16 02:48:50 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Selected program 0 score: 0.75
+2026/12/16 02:48:55 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- Industry: B2B SaaS or Fintech = 2 points; E-commerce or Logistics = 1 point; other = 0 points.
+- Employee count: 50 to 800 employees = 2 points; 20 to 49 or 801 to 2000 employees = 1 point; else = 0 points.
+- Uses a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) = 2 points.
+- Uses dbt or Airflow = 1 point.
+- Signal type: hiring, incident, or funding = 2 points; launch = 1 point; expansion or none = 0 points.
+Tier classification based on total score:
+- Tier A: 8 or more points
+- Tier B: 6 or 7 points
+- Tier C: 4 or 5 points
+- Tier D: below 4 points
+Important notes:
+1. Ensure you strictly follow the rubric to calculate points; do not assume points based on general knowledge.
+2. Verify employee count ranges carefully (e.g., 3200 employees should yield 0 points, not 2).
+3. Confirm that only specific technologies like dbt or Airflow qualify for the 1-point category.
+4. Double-check signal types to ensure accurate point allocation.
+5. Provide a clear breakdown of how each criterion contributes to the final score.
+Average Metric: 0.50 / 1 (50.0%):  33%|###3      | 1/3 [00:05<00:10,  5.23s/it]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:06<00:10,  5.23s/it]
+Average Metric: 1.50 / 2 (75.0%):  67%|######6   | 2/3 [00:06<00:02,  2.81s/it]
+Average Metric: 2.00 / 3 (66.7%):  67%|######6   | 2/3 [00:07<00:02,  2.81s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:07<00:00,  1.98s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:07<00:00,  2.45s/it]2026/12/16 02:49:02 INFO dspy.evaluate.evaluate: Average Metric: 2.0 / 3 (66.7%)
+2026/12/16 02:49:02 INFO dspy.teleprompt.gepa.gepa: Iteration 4: New subsample score 2.0 is not better than old score 2.0, skipping
+GEPA Optimization:  16%|#6        | 33/200 [00:56<05:25,  1.95s/rollouts]
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.32s/it]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:02<00:02,  1.32s/it] 
+Average Metric: 1.50 / 2 (75.0%):  67%|######6   | 2/3 [00:02<00:01,  1.17s/it]
+Average Metric: 2.00 / 3 (66.7%):  67%|######6   | 2/3 [00:03<00:01,  1.17s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:03<00:00,  1.15s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:03<00:00,  1.17s/it]2026/12/16 02:49:05 INFO dspy.evaluate.evaluate: Average Metric: 2.0 / 3 (66.7%)
+2026/12/16 02:49:05 INFO dspy.teleprompt.gepa.gepa: Iteration 5: Selected program 0 score: 0.75
+2026/12/16 02:49:09 INFO dspy.teleprompt.gepa.gepa: Iteration 5: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+CRITICAL CHECK: Before finalizing the score, meticulously recount every point awarded against the rubric. If the calculated total suggests a Tier higher than expected based on typical lead profiles (e.g., a 'Tier A' result from a profile with only one major signal), re-evaluate each criterion to ensure no points were double-counted or misapplied. Specifically, verify that employee counts are strictly within the defined ranges and that tech stack items match the exact tools listed in the rubric.
+Average Metric: 0.50 / 1 (50.0%):  33%|###3      | 1/3 [00:01<00:02,  1.09s/it]
+Average Metric: 1.00 / 2 (50.0%):  33%|###3      | 1/3 [00:01<00:02,  1.09s/it]
+2026/12/16 02:49:12 INFO dspy.teleprompt.gepa.gepa: Iteration 5: New subsample score 2.0 is not better than old score 2.0, skipping
+GEPA Optimization:  20%|#9        | 39/200 [01:06<05:00,  1.86s/rollouts]
+2026/12/16 02:49:12 INFO dspy.teleprompt.gepa.gepa: Iteration 6: Selected program 0 score: 0.75
+2026/12/16 02:49:16 INFO dspy.teleprompt.gepa.gepa: Iteration 6: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- Industry: B2B SaaS or Fintech = 2 points; E-commerce or Logistics = 1 point; other = 0 points.
+- Employees: 50 to 800 employees = 2 points; 20 to 49 or 801 to 2000 employees = 1 point; else = 0 points.
+- Tech Stack:
+  - Has a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) = 2 points.
+  - Has dbt OR Airflow = 1 point.
+- Signal Type:
+  - Hiring, incident, or funding = 2 points.
+  - Launch = 1 point.
+  - Expansion or none = 0 points.
+Assign a Tier based on the total score:
+- Tier A: 8 or more points.
+- Tier B: 6 or 7 points.
+- Tier C: 4 or 5 points.
+- Tier D: Below 4 points.
+For each input, calculate the score step-by-step and provide the final tier. Ensure you strictly follow the point values in the rubric to avoid over-scoring.
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:05<00:00,  2.10s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:05<00:00,  1.79s/it]2026/12/16 02:49:21 INFO dspy.evaluate.evaluate: Average Metric: 2.0 / 3 (66.7%)
+2026/12/16 02:49:21 INFO dspy.teleprompt.gepa.gepa: Iteration 6: New subsample score 2.0 is not better than old score 2.0, skipping
+GEPA Optimization:  22%|##2       | 45/200 [01:15<04:31,  1.75s/rollouts]
+2026/12/16 02:49:21 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Selected program 0 score: 0.75
+2026/12/16 02:49:25 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- Industry: B2B SaaS or Fintech = 2 points; E-commerce or Logistics = 1 point; other = 0 points.
+- Employees: 50 to 800 employees = 2 points; 20 to 49 or 801 to 2000 employees = 1 point; else = 0 points.
+- Tech Stack:
+  - Has a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) = 2 points.
+  - Uses dbt OR Dataform (a dbt alternative) = 1 point.
+- Signal Type:
+  - Hiring, incident, or funding = 2 points.
+  - Launch = 1 point.
+  - Expansion or none = 0 points.
+Calculate the total score and assign a Tier based on the following thresholds:
+- Tier A: 8 or more points.
+- Tier B: 6 or 7 points.
+- Tier C: 4 or 5 points.
+- Tier D: Below 4 points.
+When generating your response, you must strictly adhere to the scoring rules provided. If a lead does not meet the criteria for a specific category (e.g., lacks a cloud warehouse), explicitly state that it scores 0 points for that category in your reasoning. Ensure your final tier assignment is accurate based on the calculated total score.
+Average Metric: 0.50 / 1 (50.0%):  33%|###3      | 1/3 [00:04<00:08,  4.23s/it]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:05<00:08,  4.23s/it]
+Average Metric: 1.50 / 2 (75.0%):  67%|######6   | 2/3 [00:05<00:02,  2.61s/it]
+Average Metric: 2.00 / 3 (66.7%):  67%|######6   | 2/3 [00:06<00:02,  2.61s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:06<00:00,  1.97s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:06<00:00,  2.30s/it]2026/12/16 02:49:32 INFO dspy.evaluate.evaluate: Average Metric: 2.0 / 3 (66.7%)
+2026/12/16 02:49:32 INFO dspy.teleprompt.gepa.gepa: Iteration 7: New subsample score 2.0 is not better than old score 2.5, skipping
+GEPA Optimization:  26%|##5       | 51/200 [01:26<04:25,  1.78s/rollouts]
+2026/12/16 02:49:32 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Selected program 0 score: 0.75
+2026/12/16 02:49:36 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- Industry: B2B SaaS or Fintech = 2 points; E-commerce or Logistics = 1 point; other = 0 points.
+- Employees: 50 to 800 employees = 2 points; 20 to 49 or 801 to 2000 employees = 1 point; else = 0 points.
+- Cloud Warehouse (Snowflake, BigQuery, Databricks, Redshift) = 2 points.
+- dbt or Airflow in tech stack = 1 point.
+- Signal: hiring, incident, or funding = 2 points; launch = 1 point; expansion or none = 0 points.
+Tier classification based on total score:
+- Tier A: 8 or more points
+- Tier B: 6 or 7 points
+- Tier C: 4 or 5 points
+- Tier D: below 4 points
+Important notes for scoring:
+1. Dataform is NOT considered dbt or Airflow; it scores 0 points.
+2. Fivetran and Looker are not cloud warehouses; they score 0 points unless explicitly listed as Snowflake, BigQuery, Databricks, or Redshift.
+3. Ensure accurate employee count ranges are applied correctly (e.g., 3200 employees should score 0 points).
+4. Verify signal types match the rubric exactly (e.g., 'incident' vs 'launch').
+For each input profile, calculate the total score and assign the correct tier. Provide a breakdown of how each criterion was scored.
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.41s/it]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:02<00:02,  1.41s/it] 
+Average Metric: 1.50 / 2 (75.0%):  67%|######6   | 2/3 [00:02<00:01,  1.19s/it]
+Average Metric: 2.50 / 3 (83.3%):  67%|######6   | 2/3 [00:03<00:01,  1.19s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:03<00:00,  1.07s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:03<00:00,  1.13s/it]2026/12/16 02:49:40 INFO dspy.evaluate.evaluate: Average Metric: 2.5 / 3 (83.3%)
+2026/12/16 02:49:40 INFO dspy.teleprompt.gepa.gepa: Iteration 8: New subsample score 2.5 is not better than old score 2.5, skipping
+GEPA Optimization:  28%|##8       | 57/200 [01:34<03:53,  1.63s/rollouts]
+2026/12/16 02:49:40 INFO dspy.teleprompt.gepa.gepa: Iteration 9: Selected program 0 score: 0.75
+2026/12/16 02:49:43 INFO dspy.teleprompt.gepa.gepa: Iteration 9: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+Before finalizing your score, double-check the rubric points for every criterion to ensure accuracy. For example, if a profile has multiple signals (e.g., both hiring and funding), count them separately according to their respective point values. If the calculated total suggests a tier that contradicts the expected outcome based on the provided feedback, recount the points carefully before assigning the final tier.
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.01s/it]
+Average Metric: 2.00 / 2 (100.0%):  33%|###3      | 1/3 [00:02<00:02,  1.01s/it]
+Average Metric: 2.00 / 2 (100.0%):  67%|######6   | 2/3 [00:02<00:01,  1.02s/it]
+Average Metric: 2.50 / 3 (83.3%):  67%|######6   | 2/3 [00:02<00:01,  1.02s/it] 
+2026/12/16 02:49:46 INFO dspy.teleprompt.gepa.gepa: Iteration 9: New subsample score 2.5 is not better than old score 2.5, skipping
+GEPA Optimization:  32%|###1      | 63/200 [01:40<03:18,  1.45s/rollouts]
+2026/12/16 02:49:46 INFO dspy.teleprompt.gepa.gepa: Iteration 10: Selected program 0 score: 0.75
+2026/12/16 02:49:49 INFO dspy.teleprompt.gepa.gepa: Iteration 10: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+CRITICAL CHECK: After calculating the total score, you MUST re-verify every point against the rubric. If the calculated score does not match the expected tier based on the feedback provided in your training data (e.g., if a profile with specific characteristics was previously mis-scored), recount the points carefully to ensure accuracy before assigning the final Tier.
+Average Metric: 0.50 / 1 (50.0%):  33%|###3      | 1/3 [00:07<00:14,  7.44s/it]
+Average Metric: 1.00 / 2 (50.0%):  33%|###3      | 1/3 [00:08<00:14,  7.44s/it]
+Average Metric: 1.00 / 2 (50.0%):  67%|######6   | 2/3 [00:08<00:03,  3.70s/it]
+Average Metric: 1.50 / 3 (50.0%):  67%|######6   | 2/3 [00:09<00:03,  3.70s/it]
+Average Metric: 1.50 / 3 (50.0%): 100%|##########| 3/3 [00:09<00:00,  2.41s/it]
+Average Metric: 1.50 / 3 (50.0%): 100%|##########| 3/3 [00:09<00:00,  3.13s/it]2026/12/16 02:49:58 INFO dspy.evaluate.evaluate: Average Metric: 1.5 / 3 (50.0%)
+2026/12/16 02:49:58 INFO dspy.teleprompt.gepa.gepa: Iteration 10: New subsample score 1.5 is not better than old score 1.5, skipping
+GEPA Optimization:  34%|###4      | 69/200 [01:52<03:34,  1.64s/rollouts]
+2026/12/16 02:49:58 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Selected program 0 score: 0.75
+2026/12/16 02:49:58 INFO dspy.teleprompt.gepa.gepa: Iteration 11: All subsample scores perfect for parent 0. Skipping.
+2026/12/16 02:49:58 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Reflective mutation did not propose a new candidate
+2026/12/16 02:49:58 INFO dspy.teleprompt.gepa.gepa: Iteration 12: Selected program 0 score: 0.75
+2026/12/16 02:50:02 INFO dspy.teleprompt.gepa.gepa: Iteration 12: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- Industry: B2B SaaS or Fintech = 2 points; E-commerce or Logistics = 1 point; Other = 0 points.
+- Employees: 50 to 800 employees = 2 points; 20 to 49 or 801 to 2000 employees = 1 point; Else = 0 points.
+- Cloud Warehouse (Snowflake, BigQuery, Databricks, Redshift) = 2 points.
+- dbt or Airflow = 1 point.
+- Signal: Hiring, Incident, or Funding = 2 points; Launch = 1 point; Expansion or None = 0 points.
+Tier Classification:
+- Tier A: 8 or more points.
+- Tier B: 6 or 7 points.
+- Tier C: 4 or 5 points.
+- Tier D: Below 4 points.
+For each input, calculate the total score based on the rubric and assign the corresponding tier. Provide a detailed breakdown of how each criterion was scored in your reasoning.
+Average Metric: 0.50 / 1 (50.0%):  33%|###3      | 1/3 [00:03<00:06,  3.31s/it]
+Average Metric: 1.00 / 2 (50.0%):  33%|###3      | 1/3 [00:04<00:06,  3.31s/it]
+Average Metric: 1.00 / 2 (50.0%):  67%|######6   | 2/3 [00:04<00:02,  2.17s/it]
+Average Metric: 2.00 / 3 (66.7%):  67%|######6   | 2/3 [00:05<00:02,  2.17s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:05<00:00,  1.61s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:05<00:00,  1.88s/it]2026/12/16 02:50:07 INFO dspy.evaluate.evaluate: Average Metric: 2.0 / 3 (66.7%)
+2026/12/16 02:50:07 INFO dspy.teleprompt.gepa.gepa: Iteration 12: New subsample score 2.0 is not better than old score 2.0, skipping
+GEPA Optimization:  39%|###9      | 78/200 [02:01<02:48,  1.38s/rollouts]
+2026/12/16 02:50:07 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Selected program 0 score: 0.75
+2026/12/16 02:50:11 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- Industry: B2B SaaS or Fintech = 2 points; E-commerce or Logistics = 1 point; other = 0 points.
+- Employees: 50 to 800 employees = 2 points; 20 to 49 employees OR 801 to 2000 employees = 1 point; else = 0 points.
+- Cloud Warehouse (Snowflake, BigQuery, Databricks, Redshift) = 2 points.
+- dbt or Airflow = 1 point.
+- Signal: Hiring, Incident, or Funding = 2 points; Launch = 1 point; Expansion or none = 0 points.
+Tier Classification:
+- Tier A: 8 or more points.
+- Tier B: 6 or 7 points.
+- Tier C: 4 or 5 points.
+- Tier D: Below 4 points.
+When generating your response, ensure you carefully recount the rubric points for each criterion based on the input profile. If the calculated score results in a tier higher than expected (e.g., expecting Tier B but calculating Tier A), explicitly state the point breakdown to verify accuracy.
+Average Metric: 0.50 / 1 (50.0%):  33%|###3      | 1/3 [00:01<00:02,  1.13s/it]
+Average Metric: 1.00 / 2 (50.0%):  33%|###3      | 1/3 [00:02<00:02,  1.13s/it]
+Average Metric: 1.00 / 2 (50.0%):  67%|######6   | 2/3 [00:02<00:01,  1.10s/it]
+Average Metric: 2.00 / 3 (66.7%):  67%|######6   | 2/3 [00:19<00:01,  1.10s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:19<00:00,  8.30s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:19<00:00,  6.36s/it]2026/12/16 02:50:30 INFO dspy.evaluate.evaluate: Average Metric: 2.0 / 3 (66.7%)
+2026/12/16 02:50:30 INFO dspy.teleprompt.gepa.gepa: Iteration 13: New subsample score 2.0 is not better than old score 2.0, skipping
+GEPA Optimization:  42%|####2     | 84/200 [02:24<03:55,  2.03s/rollouts]
+2026/12/16 02:50:30 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Selected program 0 score: 0.75
+2026/12/16 02:50:33 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+When calculating the score:
+1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.
+2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee ranges).
+3. Verify that 'dbt' or 'Airflow' are explicitly present in the tech_stack before assigning points; other tools like Dataform do not count for this criterion.
+4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated score and the expected tier, recount the points step-by-step to identify the error.
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.05s/it]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:01<00:02,  1.05s/it] 
+Average Metric: 1.00 / 1 (100.0%):  17%|#6        | 1/6 [00:01<00:05,  1.04s/it]
+Average Metric: 2.00 / 2 (100.0%):  17%|#6        | 1/6 [00:02<00:05,  1.04s/it]
+Average Metric: 2.00 / 2 (100.0%):  33%|###3      | 2/6 [00:02<00:04,  1.06s/it]
+Average Metric: 2.50 / 3 (83.3%):  33%|###3      | 2/6 [00:03<00:04,  1.06s/it] 
+Average Metric: 4.50 / 5 (90.0%):  83%|########3 | 5/6 [00:07<00:01,  1.78s/it]
+Average Metric: 5.50 / 6 (91.7%):  83%|########3 | 5/6 [00:08<00:01,  1.78s/it]
+Average Metric: 5.50 / 6 (91.7%): 100%|##########| 6/6 [00:08<00:00,  1.56s/it]
+Average Metric: 5.50 / 6 (91.7%): 100%|##########| 6/6 [00:08<00:00,  1.39s/it]2026/12/16 02:50:45 INFO dspy.evaluate.evaluate: Average Metric: 5.5 / 6 (91.7%)
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Accepted candidate (subsample score 2.0 -> 2.5); running full eval.
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Found a better program on the valset with score 0.9166666666666666.
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Valset score for new program: 0.9166666666666666 (coverage 6 / 6)
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Val aggregate for new program: 0.9166666666666666
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.5}
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.5}
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Valset pareto front aggregate score: 0.9166666666666666
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Updated valset pareto front programs: {0: {2}, 1: {0, 2}, 2: {0, 1, 2}, 3: {2}, 4: {0, 1, 2}, 5: {0, 1, 2}}
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Best valset aggregate score so far: 0.9166666666666666
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Best program as per aggregate score on valset: 2
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Best score on valset: 0.9166666666666666
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Linear pareto front program index: 2
+2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 14: New program candidate index: 2
+GEPA Optimization:  48%|####8     | 96/200 [02:39<02:54,  1.68s/rollouts]2026/12/16 02:50:45 INFO dspy.teleprompt.gepa.gepa: Iteration 15: No merge candidates found
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.27s/it]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:02<00:02,  1.27s/it] 
+Average Metric: 1.50 / 2 (75.0%):  67%|######6   | 2/3 [00:02<00:01,  1.16s/it]
+Average Metric: 2.00 / 3 (66.7%):  67%|######6   | 2/3 [00:03<00:01,  1.16s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:03<00:00,  1.12s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:03<00:00,  1.15s/it]2026/12/16 02:50:48 INFO dspy.evaluate.evaluate: Average Metric: 2.0 / 3 (66.7%)
+2026/12/16 02:50:48 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Selected program 2 score: 0.9166666666666666
+2026/12/16 02:50:54 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+When calculating the score:
+1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.
+2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee ranges).
+3. Verify that 'dbt' or 'Airflow' are explicitly present in the tech_stack before assigning points; other tools like Dataform do not count for this criterion.
+4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated score and the expected tier, recount the points step-by-step to identify the error.
+Important Notes:
+- The 'signal' category includes funding as a high-value signal (2 points), but only if explicitly mentioned in the signal_detail or signal_type. A generic 'funding_stage' field alone does not automatically grant 2 points unless accompanied by a specific signal event like 'Series B funding'.
+- For the second example, the correct score should be Tier B (6 or 7 points), not Tier A. Recalculate: Fintech (2) + Employees 25 (1) + Snowflake (2) + dbt/Airflow (1) + Launch signal (1) = 7 points -> Tier B.
+- Ensure that the 'signal' type is derived from the 'signal_type' field and the 'signal_detail' content. If 'funding_stage' is present but no specific funding event is described in 'signal_detail', do not assign 2 points for funding unless explicitly stated.
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.03s/it]
+Average Metric: 2.00 / 2 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.03s/it]
+Average Metric: 3.00 / 3 (100.0%): 100%|##########| 3/3 [00:03<00:00,  1.10s/it]
+Average Metric: 3.00 / 3 (100.0%): 100%|##########| 3/3 [00:03<00:00,  1.05s/it]2026/12/16 02:50:57 INFO dspy.evaluate.evaluate: Average Metric: 3.0 / 3 (100.0%)
+Average Metric: 1.00 / 1 (100.0%):  17%|#6        | 1/6 [00:01<00:07,  1.47s/it]
+Average Metric: 1.50 / 2 (75.0%):  17%|#6        | 1/6 [00:02<00:07,  1.47s/it] 
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 2/6 [00:02<00:05,  1.33s/it]
+Average Metric: 2.50 / 3 (83.3%):  33%|###3      | 2/6 [00:03<00:05,  1.33s/it]
+Average Metric: 2.50 / 3 (83.3%):  50%|#####     | 3/6 [00:03<00:03,  1.12s/it]
+Average Metric: 3.50 / 4 (87.5%):  50%|#####     | 3/6 [00:04<00:03,  1.12s/it]
+Average Metric: 3.50 / 4 (87.5%):  67%|######6   | 4/6 [00:04<00:02,  1.14s/it]
+Average Metric: 4.00 / 5 (80.0%):  67%|######6   | 4/6 [00:08<00:02,  1.14s/it]
+Average Metric: 4.00 / 5 (80.0%):  83%|########3 | 5/6 [00:08<00:01,  1.95s/it]
+Average Metric: 4.50 / 6 (75.0%):  83%|########3 | 5/6 [00:09<00:01,  1.95s/it]
+Average Metric: 4.50 / 6 (75.0%): 100%|##########| 6/6 [00:09<00:00,  1.71s/it]
+Average Metric: 4.50 / 6 (75.0%): 100%|##########| 6/6 [00:09<00:00,  1.56s/it]2026/12/16 02:51:06 INFO dspy.evaluate.evaluate: Average Metric: 4.5 / 6 (75.0%)
+2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Accepted candidate (subsample score 2.0 -> 3.0); running full eval.
+2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Valset score for new program: 0.75 (coverage 6 / 6)
+2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Val aggregate for new program: 0.75
+2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 0.5, 3: 0.5, 4: 1.0, 5: 0.5}
+2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 15: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.5}
+2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Valset pareto front aggregate score: 0.9166666666666666
+2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Updated valset pareto front programs: {0: {2, 3}, 1: {0, 2, 3}, 2: {0, 1, 2}, 3: {2}, 4: {0, 1, 2, 3}, 5: {0, 1, 2, 3}}
+2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Best valset aggregate score so far: 0.9166666666666666
+2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Best program as per aggregate score on valset: 2
+2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Best score on valset: 0.9166666666666666
+2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Linear pareto front program index: 2
+2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 15: New program candidate index: 3
+GEPA Optimization:  54%|#####4    | 108/200 [03:00<02:39,  1.74s/rollouts]2026/12/16 02:51:06 INFO dspy.teleprompt.gepa.gepa: Iteration 16: No merge candidates found
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.08s/it]
+Average Metric: 2.00 / 2 (100.0%):  33%|###3      | 1/3 [00:02<00:02,  1.08s/it]
+Average Metric: 2.00 / 2 (100.0%):  67%|######6   | 2/3 [00:02<00:01,  1.27s/it]
+Average Metric: 3.00 / 3 (100.0%):  67%|######6   | 2/3 [00:03<00:01,  1.27s/it]
+Average Metric: 3.00 / 3 (100.0%): 100%|##########| 3/3 [00:03<00:00,  1.29s/it]
+Average Metric: 3.00 / 3 (100.0%): 100%|##########| 3/3 [00:03<00:00,  1.27s/it]2026/12/16 02:51:10 INFO dspy.evaluate.evaluate: Average Metric: 3.0 / 3 (100.0%)
+2026/12/16 02:51:10 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Selected program 2 score: 0.9166666666666666
+2026/12/16 02:51:10 INFO dspy.teleprompt.gepa.gepa: Iteration 16: All subsample scores perfect for parent 2. Skipping.
+2026/12/16 02:51:10 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Reflective mutation did not propose a new candidate
+GEPA Optimization:  56%|#####5    | 111/200 [03:04<02:29,  1.68s/rollouts]
+2026/12/16 02:51:13 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Selected program 2 score: 0.9166666666666666
+2026/12/16 02:51:18 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+When calculating the score:
+1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.
+2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee ranges).
+3. Verify that 'dbt' or 'Airflow' are explicitly present in the tech_stack before assigning points; other tools like Dataform do not count for this criterion.
+4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated score and the expected tier, recount the points step-by-step to identify the error.
+Important Notes:
+- The 'signal' category includes hiring, incident, funding, launch, expansion, or none. Only the first three (hiring, incident, funding) award 2 points; launch awards 1 point; expansion and none award 0 points.
+- Ensure that the employee count falls within the specified ranges to assign the correct points.
+- If the company has a cloud warehouse but lacks dbt or Airflow, do not award points for the tech stack criterion unless dbt or Airflow is explicitly mentioned.
+- Always verify the final score against the tier classification before providing the output.
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.14s/it]
+Average Metric: 2.00 / 2 (100.0%):  33%|###3      | 1/3 [00:02<00:02,  1.14s/it]
+Average Metric: 2.00 / 2 (100.0%):  67%|######6   | 2/3 [00:02<00:01,  1.11s/it]
+Average Metric: 3.00 / 3 (100.0%):  67%|######6   | 2/3 [00:03<00:01,  1.11s/it]
+Average Metric: 3.00 / 3 (100.0%): 100%|##########| 3/3 [00:03<00:00,  1.09s/it]
+Average Metric: 3.00 / 3 (100.0%): 100%|##########| 3/3 [00:03<00:00,  1.10s/it]2026/12/16 02:51:21 INFO dspy.evaluate.evaluate: Average Metric: 3.0 / 3 (100.0%)
+Average Metric: 1.00 / 1 (100.0%):  17%|#6        | 1/6 [00:01<00:05,  1.02s/it]
+Average Metric: 2.00 / 2 (100.0%):  17%|#6        | 1/6 [00:02<00:05,  1.02s/it]
+Average Metric: 2.00 / 2 (100.0%):  33%|###3      | 2/6 [00:02<00:04,  1.01s/it]
+Average Metric: 3.00 / 3 (100.0%):  33%|###3      | 2/6 [00:03<00:04,  1.01s/it]
+Average Metric: 3.00 / 3 (100.0%):  50%|#####     | 3/6 [00:03<00:03,  1.06s/it]
+Average Metric: 3.50 / 4 (87.5%):  50%|#####     | 3/6 [00:04<00:03,  1.06s/it] 
+Average Metric: 3.50 / 4 (87.5%):  67%|######6   | 4/6 [00:04<00:02,  1.01s/it]
+Average Metric: 4.50 / 5 (90.0%):  67%|######6   | 4/6 [00:05<00:02,  1.01s/it]
+2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Accepted candidate (subsample score 2.5 -> 3.0); running full eval.
+2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Valset score for new program: 0.9166666666666666 (coverage 6 / 6)
+2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Val aggregate for new program: 0.9166666666666666
+2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 0.5, 5: 1.0}
+2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 17: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0}
+2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Valset pareto front aggregate score: 1.0
+2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Updated valset pareto front programs: {0: {2, 3, 4}, 1: {0, 2, 3, 4}, 2: {0, 1, 2, 4}, 3: {2, 4}, 4: {0, 1, 2, 3}, 5: {4}}
+2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Best valset aggregate score so far: 0.9166666666666666
+2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Best program as per aggregate score on valset: 2
+2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Best score on valset: 0.9166666666666666
+2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Linear pareto front program index: 2
+2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 17: New program candidate index: 4
+GEPA Optimization:  62%|######1   | 123/200 [03:21<02:01,  1.57s/rollouts]2026/12/16 02:51:27 INFO dspy.teleprompt.gepa.gepa: Iteration 18: No merge candidates found
+Average Metric: 2.00 / 3 (66.7%):  67%|######6   | 2/3 [00:07<00:03,  3.91s/it]  
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:07<00:00,  2.60s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:07<00:00,  2.60s/it]2026/12/16 02:51:35 INFO dspy.evaluate.evaluate: Average Metric: 2.0 / 3 (66.7%)
+2026/12/16 02:51:35 INFO dspy.teleprompt.gepa.gepa: Iteration 18: Selected program 2 score: 0.9166666666666666
+2026/12/16 02:51:41 INFO dspy.teleprompt.gepa.gepa: Iteration 18: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+When calculating the score:
+1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.
+2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee ranges).
+3. Verify that 'dbt' or 'Airflow' are explicitly present in the tech_stack before assigning points; other tools like Dataform do not count for this criterion.
+4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated score and the expected tier, recount the points step-by-step to identify the error.
+Important domain-specific rules:
+- The 'signal' category includes 'hiring', 'incident', or 'funding' as worth 2 points; 'launch' is worth 1 point; 'expansion' or 'none' are worth 0 points.
+- Employee counts outside the ranges of 20-800 and 801-2000 (e.g., <20 or >2000) yield 0 points.
+- Only explicitly listed cloud warehouses (Snowflake, BigQuery, Databricks, Redshift) earn 2 points.
+- Only 'dbt' or 'Airflow' in the tech stack earn 1 point; tools like Dataform do not qualify.
+- Industries not matching B2B SaaS, Fintech, E-commerce, or Logistics yield 0 points.
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.34s/it]
+Average Metric: 2.00 / 2 (100.0%):  33%|###3      | 1/3 [00:02<00:02,  1.34s/it]
+Average Metric: 2.00 / 2 (100.0%):  67%|######6   | 2/3 [00:02<00:01,  1.33s/it]
+Average Metric: 2.50 / 3 (83.3%):  67%|######6   | 2/3 [00:03<00:01,  1.33s/it] 
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:03<00:00,  1.14s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:03<00:00,  1.19s/it]2026/12/16 02:51:44 INFO dspy.evaluate.evaluate: Average Metric: 2.5 / 3 (83.3%)
+Average Metric: 1.00 / 1 (100.0%):  17%|#6        | 1/6 [00:01<00:05,  1.01s/it]
+Average Metric: 1.50 / 2 (75.0%):  17%|#6        | 1/6 [00:01<00:05,  1.01s/it] 
+Average Metric: 2.00 / 3 (66.7%):  50%|#####     | 3/6 [00:03<00:03,  1.03s/it]
+Average Metric: 3.00 / 4 (75.0%):  50%|#####     | 3/6 [00:04<00:03,  1.03s/it]
+Average Metric: 3.00 / 4 (75.0%):  67%|######6   | 4/6 [00:04<00:02,  1.09s/it]
+Average Metric: 4.00 / 5 (80.0%):  67%|######6   | 4/6 [00:05<00:02,  1.09s/it]
+Average Metric: 4.00 / 5 (80.0%):  83%|########3 | 5/6 [00:05<00:01,  1.05s/it]
+Average Metric: 5.00 / 6 (83.3%):  83%|########3 | 5/6 [00:06<00:01,  1.05s/it]
+Average Metric: 5.00 / 6 (83.3%): 100%|##########| 6/6 [00:06<00:00,  1.09s/it]
+Average Metric: 5.00 / 6 (83.3%): 100%|##########| 6/6 [00:06<00:00,  1.06s/it]2026/12/16 02:51:51 INFO dspy.evaluate.evaluate: Average Metric: 5.0 / 6 (83.3%)
+2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 18: Accepted candidate (subsample score 2.0 -> 2.5); running full eval.
+2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 18: Valset score for new program: 0.8333333333333334 (coverage 6 / 6)
+2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 18: Val aggregate for new program: 0.8333333333333334
+2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 18: Individual valset scores for new program: {0: 1.0, 1: 0.5, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.5}
+2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 18: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0}
+2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 18: Valset pareto front aggregate score: 1.0
+2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 18: Updated valset pareto front programs: {0: {2, 3, 4, 5}, 1: {0, 2, 3, 4}, 2: {0, 1, 2, 4, 5}, 3: {2, 4, 5}, 4: {0, 1, 2, 3, 5}, 5: {4}}
+2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 18: Best valset aggregate score so far: 0.9166666666666666
+2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 18: Best program as per aggregate score on valset: 2
+2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 18: Best score on valset: 0.9166666666666666
+2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 18: Linear pareto front program index: 2
+2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 18: New program candidate index: 5
+GEPA Optimization:  68%|######7   | 135/200 [03:45<01:51,  1.71s/rollouts]2026/12/16 02:51:51 INFO dspy.teleprompt.gepa.gepa: Iteration 19: No merge candidates found
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.02s/it]
+Average Metric: 2.00 / 2 (100.0%):  33%|###3      | 1/3 [00:02<00:02,  1.02s/it]
+Average Metric: 2.00 / 2 (100.0%):  67%|######6   | 2/3 [00:02<00:01,  1.02s/it]
+Average Metric: 3.00 / 3 (100.0%):  67%|######6   | 2/3 [00:02<00:01,  1.02s/it]
+2026/12/16 02:51:54 INFO dspy.teleprompt.gepa.gepa: Iteration 19: Selected program 4 score: 0.9166666666666666
+2026/12/16 02:51:54 INFO dspy.teleprompt.gepa.gepa: Iteration 19: All subsample scores perfect for parent 4. Skipping.
+2026/12/16 02:51:54 INFO dspy.teleprompt.gepa.gepa: Iteration 19: Reflective mutation did not propose a new candidate
+GEPA Optimization:  69%|######9   | 138/200 [03:48<01:40,  1.62s/rollouts]
+2026/12/16 02:51:54 INFO dspy.teleprompt.gepa.gepa: Iteration 20: Selected program 2 score: 0.9166666666666666
+2026/12/16 02:51:54 INFO dspy.teleprompt.gepa.gepa: Iteration 20: All subsample scores perfect for parent 2. Skipping.
+2026/12/16 02:51:54 INFO dspy.teleprompt.gepa.gepa: Iteration 20: Reflective mutation did not propose a new candidate
+GEPA Optimization:  70%|#######   | 141/200 [03:48<01:24,  1.43s/rollouts]
+2026/12/16 02:51:54 INFO dspy.teleprompt.gepa.gepa: Iteration 21: Selected program 4 score: 0.9166666666666666
+2026/12/16 02:51:54 INFO dspy.teleprompt.gepa.gepa: Iteration 21: All subsample scores perfect for parent 4. Skipping.
+2026/12/16 02:51:54 INFO dspy.teleprompt.gepa.gepa: Iteration 21: Reflective mutation did not propose a new candidate
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:01<00:02,  1.15s/it]
+2026/12/16 02:51:56 INFO dspy.teleprompt.gepa.gepa: Iteration 22: Selected program 4 score: 0.9166666666666666
+2026/12/16 02:52:03 INFO dspy.teleprompt.gepa.gepa: Iteration 22: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+When calculating the score:
+1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.
+2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee ranges).
+3. Verify that 'dbt' or 'Airflow' are explicitly present in the tech_stack before assigning points; other tools like Dataform do not count for this criterion.
+4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated score and the expected tier, recount the points step-by-step to identify the error.
+Important Notes:
+- The 'signal' category includes hiring, incident, funding, launch, expansion, or none. Only the first three (hiring, incident, funding) award 2 points; launch awards 1 point; expansion and none award 0 points.
+- Ensure that the employee count falls within the specified ranges to assign the correct points.
+- If the company has a cloud warehouse but lacks dbt or Airflow, do not award points for the tech stack criterion unless dbt or Airflow is explicitly mentioned.
+- Always verify the final score against the tier classification before providing the output.
+Domain-Specific Facts:
+- Healthcare companies are NOT considered B2B SaaS or Fintech; they fall under 'other' and score 0 points for industry.
+- Series C funding stage does not automatically imply a specific signal type unless explicitly stated as 'funding', 'hiring', etc. in the signal_type field.
+- Looker is a BI tool but does not count towards the dbt or Airflow criterion.
+- Dataform is a modernization tool but does not count towards the dbt or Airflow criterion.
+- Only explicitly mentioned signal types (e.g., 'hiring', 'incident', 'funding') award points; general funding stages without explicit signal type details should be treated as 'none' unless specified otherwise.
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.41s/it]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:02<00:02,  1.41s/it] 
+Average Metric: 1.50 / 2 (75.0%):  67%|######6   | 2/3 [00:02<00:01,  1.09s/it]
+Average Metric: 2.50 / 3 (83.3%):  67%|######6   | 2/3 [00:03<00:01,  1.09s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:03<00:00,  1.08s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:03<00:00,  1.12s/it]2026/12/16 02:52:07 INFO dspy.evaluate.evaluate: Average Metric: 2.5 / 3 (83.3%)
+Average Metric: 0.50 / 1 (50.0%):  17%|#6        | 1/6 [00:01<00:07,  1.43s/it]
+Average Metric: 1.50 / 2 (75.0%):  17%|#6        | 1/6 [00:02<00:07,  1.43s/it]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 2/6 [00:02<00:04,  1.21s/it]
+Average Metric: 2.50 / 3 (83.3%):  33%|###3      | 2/6 [00:03<00:04,  1.21s/it]
+Average Metric: 2.50 / 3 (83.3%):  50%|#####     | 3/6 [00:03<00:03,  1.16s/it]
+Average Metric: 3.50 / 4 (87.5%):  50%|#####     | 3/6 [00:04<00:03,  1.16s/it]
+Average Metric: 3.50 / 4 (87.5%):  67%|######6   | 4/6 [00:04<00:02,  1.17s/it]
+Average Metric: 4.50 / 5 (90.0%):  67%|######6   | 4/6 [00:05<00:02,  1.17s/it]
+Average Metric: 4.50 / 5 (90.0%):  83%|########3 | 5/6 [00:05<00:01,  1.09s/it]
+Average Metric: 5.50 / 6 (91.7%):  83%|########3 | 5/6 [00:08<00:01,  1.09s/it]
+Average Metric: 5.50 / 6 (91.7%): 100%|##########| 6/6 [00:08<00:00,  1.78s/it]
+Average Metric: 5.50 / 6 (91.7%): 100%|##########| 6/6 [00:08<00:00,  1.47s/it]2026/12/16 02:52:15 INFO dspy.evaluate.evaluate: Average Metric: 5.5 / 6 (91.7%)
+2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 22: Accepted candidate (subsample score 2.0 -> 2.5); running full eval.
+2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 22: Valset score for new program: 0.9166666666666666 (coverage 6 / 6)
+2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 22: Val aggregate for new program: 0.9166666666666666
+2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 22: Individual valset scores for new program: {0: 0.5, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0}
+2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 22: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0}
+2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 22: Valset pareto front aggregate score: 1.0
+2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 22: Updated valset pareto front programs: {0: {2, 3, 4, 5}, 1: {0, 2, 3, 4, 6}, 2: {0, 1, 2, 4, 5, 6}, 3: {2, 4, 5, 6}, 4: {0, 1, 2, 3, 5, 6}, 5: {4, 6}}
+2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 22: Best valset aggregate score so far: 0.9166666666666666
+2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 22: Best program as per aggregate score on valset: 2
+2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 22: Best score on valset: 0.9166666666666666
+2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 22: Linear pareto front program index: 2
+2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 22: New program candidate index: 6
+GEPA Optimization:  78%|#######8  | 156/200 [04:09<01:02,  1.41s/rollouts]2026/12/16 02:52:15 INFO dspy.teleprompt.gepa.gepa: Iteration 23: No merge candidates found
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:02,  1.21s/it]
+Average Metric: 2.00 / 2 (100.0%):  33%|###3      | 1/3 [00:02<00:02,  1.21s/it]
+Average Metric: 2.00 / 2 (100.0%):  67%|######6   | 2/3 [00:02<00:01,  1.06s/it]
+Average Metric: 3.00 / 3 (100.0%):  67%|######6   | 2/3 [00:03<00:01,  1.06s/it]
+Average Metric: 3.00 / 3 (100.0%): 100%|##########| 3/3 [00:03<00:00,  1.17s/it]
+Average Metric: 3.00 / 3 (100.0%): 100%|##########| 3/3 [00:03<00:00,  1.16s/it]2026/12/16 02:52:19 INFO dspy.evaluate.evaluate: Average Metric: 3.0 / 3 (100.0%)
+2026/12/16 02:52:19 INFO dspy.teleprompt.gepa.gepa: Iteration 23: Selected program 6 score: 0.9166666666666666
+2026/12/16 02:52:19 INFO dspy.teleprompt.gepa.gepa: Iteration 23: All subsample scores perfect for parent 6. Skipping.
+2026/12/16 02:52:19 INFO dspy.teleprompt.gepa.gepa: Iteration 23: Reflective mutation did not propose a new candidate
+GEPA Optimization:  80%|#######9  | 159/200 [04:13<00:56,  1.38s/rollouts]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:08<00:16,  8.22s/it]
+Average Metric: 1.50 / 2 (75.0%):  67%|######6   | 2/3 [00:08<00:04,  4.11s/it]
+Average Metric: 2.50 / 3 (83.3%):  67%|######6   | 2/3 [00:09<00:04,  4.11s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:09<00:00,  2.89s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:09<00:00,  3.13s/it]2026/12/16 02:52:28 INFO dspy.evaluate.evaluate: Average Metric: 2.5 / 3 (83.3%)
+2026/12/16 02:52:28 INFO dspy.teleprompt.gepa.gepa: Iteration 24: Selected program 4 score: 0.9166666666666666
+2026/12/16 02:52:37 INFO dspy.teleprompt.gepa.gepa: Iteration 24: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+When calculating the score:
+1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.
+2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee ranges).
+3. Verify that 'dbt' or 'Airflow' are explicitly present in the tech_stack before assigning points; other tools like Dataform do not count for this criterion.
+4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated score and the expected tier, recount the points step-by-step to identify the error.
+Important Notes:
+- The 'signal' category includes hiring, incident, funding, launch, expansion, or none. Only the first three (hiring, incident, funding) award 2 points; launch awards 1 point; expansion and none award 0 points.
+- Ensure that the employee count falls within the specified ranges to assign the correct points.
+- If the company has a cloud warehouse but lacks dbt or Airflow, do not award points for the tech stack criterion unless dbt or Airflow is explicitly mentioned.
+- Always verify the final score against the tier classification before providing the output.
+Domain-Specific Facts:
+- 'hiring', 'incident', and 'funding' are high-priority signals that indicate immediate data pipeline risks, each worth 2 points.
+- 'launch' indicates a new product or feature release, worth 1 point.
+- 'expansion' and 'none' indicate no immediate risk, worth 0 points.
+- Employee counts outside the ranges of 50-800 and 801-2000 (i.e., <20 or >2000) yield 0 points.
+- Cloud warehouses specifically include Snowflake, BigQuery, Databricks, and Redshift; each awards 2 points if present.
+- dbt and Airflow are critical data transformation and orchestration tools; their presence awards 1 point. Other tools like Dataform do not qualify for this criterion.
+- B2B SaaS and Fintech industries are high-risk sectors, each worth 2 points.
+- E-commerce and Logistics are moderate-risk sectors, each worth 1 point.
+- All other industries are low-risk, worth 0 points.
+Average Metric: 0.50 / 1 (50.0%):  33%|###3      | 1/3 [00:01<00:03,  1.71s/it]
+Average Metric: 1.00 / 2 (50.0%):  33%|###3      | 1/3 [00:03<00:03,  1.71s/it]
+Average Metric: 1.00 / 2 (50.0%):  67%|######6   | 2/3 [00:03<00:01,  1.59s/it]
+Average Metric: 2.00 / 3 (66.7%):  67%|######6   | 2/3 [00:04<00:01,  1.59s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:04<00:00,  1.55s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:04<00:00,  1.58s/it]2026/12/16 02:52:42 INFO dspy.evaluate.evaluate: Average Metric: 2.0 / 3 (66.7%)
+2026/12/16 02:52:42 INFO dspy.teleprompt.gepa.gepa: Iteration 24: New subsample score 2.0 is not better than old score 2.5, skipping
+GEPA Optimization:  82%|########2 | 165/200 [04:36<01:11,  2.04s/rollouts]
+2026/12/16 02:52:45 INFO dspy.teleprompt.gepa.gepa: Iteration 25: Selected program 6 score: 0.9166666666666666
+2026/12/16 02:52:45 INFO dspy.teleprompt.gepa.gepa: Iteration 25: All subsample scores perfect for parent 6. Skipping.
+2026/12/16 02:52:45 INFO dspy.teleprompt.gepa.gepa: Iteration 25: Reflective mutation did not propose a new candidate
+GEPA Optimization:  84%|########4 | 168/200 [04:39<00:59,  1.86s/rollouts]
+2026/12/16 02:52:46 INFO dspy.teleprompt.gepa.gepa: Iteration 26: Selected program 4 score: 0.9166666666666666
+2026/12/16 02:53:02 INFO dspy.teleprompt.gepa.gepa: Iteration 26: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+When calculating the score:
+1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.
+2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee ranges).
+3. Verify that 'dbt' or 'Airflow' are explicitly present in the tech_stack before assigning points; other tools like Dataform do not count for this criterion.
+4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated score and the expected tier, recount the points step-by-step to identify the error.
+Important Notes:
+- The 'signal' category includes hiring, incident, funding, launch, expansion, or none. Only the first three (hiring, incident, funding) award 2 points; launch awards 1 point; expansion and none award 0 points.
+- Ensure that the employee count falls within the specified ranges to assign the correct points.
+- If the company has a cloud warehouse but lacks dbt or Airflow, do not award points for the tech stack criterion unless dbt or Airflow is explicitly mentioned.
+- Always verify the final score against the tier classification before providing the output.
+Task Description:
+Your goal is to identify high-value leads for Pipewatch by analyzing company profiles. Pipewatch specializes in monitoring data pipelines and alerting when dashboards or reports break, primarily targeting companies with significant data infrastructure needs. Focus on companies that are actively growing (indicated by hiring, funding, or incidents) as these signals suggest immediate pain points related to data pipeline reliability.
+Key Considerations:
+- Prioritize B2B SaaS and Fintech companies due to their complex data requirements.
+- Look for companies with established data infrastructure (cloud warehouses like Snowflake, BigQuery, Databricks, or Redshift) but potentially lacking advanced data transformation tools (dbt or Airflow), as this gap indicates a need for pipeline monitoring.
+- Pay special attention to companies in the early-to-mid growth stages (20-800 employees) where data quality issues can impact scaling efforts.
+- Companies with recent funding rounds, hiring spikes, or reported incidents are prime candidates due to their active expansion and potential data-related challenges.
+Output Format:
+Provide your analysis as a JSON object containing the following fields:
+- "tier": The calculated tier (A, B, C, or D) based on the scoring rubric.
+- "reasons": A detailed breakdown of how each criterion was scored, including specific values extracted from the input profile.
+Ensure your reasoning is transparent and that the final tier aligns perfectly with the calculated score. If discrepancies arise, meticulously recount the points to ensure accuracy.
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:03,  1.95s/it]
+Average Metric: 2.00 / 2 (100.0%):  33%|###3      | 1/3 [00:03<00:03,  1.95s/it]
+Average Metric: 2.00 / 2 (100.0%):  67%|######6   | 2/3 [00:03<00:01,  1.74s/it]
+Average Metric: 2.50 / 3 (83.3%):  67%|######6   | 2/3 [00:21<00:01,  1.74s/it] 
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:21<00:00,  9.13s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:21<00:00,  7.16s/it]2026/12/16 02:53:23 INFO dspy.evaluate.evaluate: Average Metric: 2.5 / 3 (83.3%)
+2026/12/16 02:53:23 INFO dspy.teleprompt.gepa.gepa: Iteration 26: New subsample score 2.5 is not better than old score 2.5, skipping
+GEPA Optimization:  87%|########7 | 174/200 [05:17<01:25,  3.27s/rollouts]
+Average Metric: 2.50 / 3 (83.3%):  67%|######6   | 2/3 [00:05<00:02,  2.82s/it]    
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:05<00:00,  1.88s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:05<00:00,  1.88s/it]2026/12/16 02:53:29 INFO dspy.evaluate.evaluate: Average Metric: 2.5 / 3 (83.3%)
+2026/12/16 02:53:29 INFO dspy.teleprompt.gepa.gepa: Iteration 27: Selected program 4 score: 0.9166666666666666
+2026/12/16 02:53:35 INFO dspy.teleprompt.gepa.gepa: Iteration 27: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+When calculating the score:
+1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.
+2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee ranges).
+3. Verify that 'dbt' or 'Airflow' are explicitly present in the tech_stack before assigning points; other tools like Dataform do not count for this criterion.
+4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated score and the expected tier, recount the points step-by-step to identify the error.
+Important Notes:
+- The 'signal' category includes hiring, incident, funding, launch, expansion, or none. Only the first three (hiring, incident, funding) award 2 points; launch awards 1 point; expansion and none award 0 points.
+- Ensure that the employee count falls within the specified ranges to assign the correct points.
+- If the company has a cloud warehouse but lacks dbt or Airflow, do not award points for the tech stack criterion unless dbt or Airflow is explicitly mentioned.
+- Always verify the final score against the tier classification before providing the output.
+Output Format:
+Provide your response in the following JSON format:
+{
+  "tier": "A|B|C|D",
+  "reasons": "Step-by-step breakdown of points awarded for each criterion"
+}
+Average Metric: 1.00 / 1 (100.0%):  33%|###3      | 1/3 [00:01<00:03,  1.50s/it]
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:03<00:03,  1.50s/it] 
+Average Metric: 1.50 / 2 (75.0%):  67%|######6   | 2/3 [00:03<00:01,  1.82s/it]
+Average Metric: 2.50 / 3 (83.3%):  67%|######6   | 2/3 [00:05<00:01,  1.82s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:05<00:00,  1.71s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:05<00:00,  1.70s/it]2026/12/16 02:53:40 INFO dspy.evaluate.evaluate: Average Metric: 2.5 / 3 (83.3%)
+2026/12/16 02:53:40 INFO dspy.teleprompt.gepa.gepa: Iteration 27: New subsample score 2.5 is not better than old score 2.5, skipping
+GEPA Optimization:  90%|######### | 180/200 [05:34<01:02,  3.13s/rollouts]
+2026/12/16 02:53:41 INFO dspy.teleprompt.gepa.gepa: Iteration 28: Selected program 6 score: 0.9166666666666666
+2026/12/16 02:53:41 INFO dspy.teleprompt.gepa.gepa: Iteration 28: All subsample scores perfect for parent 6. Skipping.
+2026/12/16 02:53:41 INFO dspy.teleprompt.gepa.gepa: Iteration 28: Reflective mutation did not propose a new candidate
+GEPA Optimization:  92%|#########1| 183/200 [05:35<00:44,  2.62s/rollouts]
+2026/12/16 02:53:42 INFO dspy.teleprompt.gepa.gepa: Iteration 29: Selected program 4 score: 0.9166666666666666
+2026/12/16 02:53:42 INFO dspy.teleprompt.gepa.gepa: Iteration 29: All subsample scores perfect for parent 4. Skipping.
+2026/12/16 02:53:42 INFO dspy.teleprompt.gepa.gepa: Iteration 29: Reflective mutation did not propose a new candidate
+GEPA Optimization:  93%|#########3| 186/200 [05:36<00:30,  2.15s/rollouts]
+2026/12/16 02:53:43 INFO dspy.teleprompt.gepa.gepa: Iteration 30: Selected program 4 score: 0.9166666666666666
+2026/12/16 02:53:51 INFO dspy.teleprompt.gepa.gepa: Iteration 30: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+When calculating the score:
+1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.
+2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee ranges).
+3. Verify that 'dbt' or 'Airflow' are explicitly present in the tech_stack before assigning points; other tools like Dataform do NOT count for this criterion.
+4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated score and the expected tier, recount the points step-by-step to identify the error.
+Important Notes:
+- The 'signal' category includes hiring, incident, funding, launch, expansion, or none. Only the first three (hiring, incident, funding) award 2 points; launch awards 1 point; expansion and none award 0 points.
+- Ensure that the employee count falls within the specified ranges to assign the correct points.
+- If the company has a cloud warehouse but lacks dbt or Airflow, do not award points for the tech stack criterion unless dbt or Airflow is explicitly mentioned.
+- Always verify the final score against the tier classification before providing the output.
+Domain-Specific Facts:
+- Pipewatch specifically monitors data pipelines and alerts when dashboards or reports break.
+- The rubric strictly excludes tools like Dataform from the 'dbt or Airflow' criterion; only explicit mentions of 'dbt' or 'Airflow' count.
+- Employee counts outside the ranges 20-49, 50-800, and 801-2000 yield 0 points.
+- Signal types 'hiring', 'incident', and 'funding' each award 2 points; 'launch' awards 1 point; 'expansion' and 'none' award 0 points.
+Average Metric: 0.50 / 1 (50.0%):  33%|###3      | 1/3 [00:01<00:02,  1.46s/it]
+Average Metric: 1.00 / 2 (50.0%):  33%|###3      | 1/3 [00:02<00:02,  1.46s/it]
+Average Metric: 1.00 / 2 (50.0%):  67%|######6   | 2/3 [00:02<00:01,  1.19s/it]
+Average Metric: 2.00 / 3 (66.7%):  67%|######6   | 2/3 [00:03<00:01,  1.19s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:03<00:00,  1.18s/it]
+Average Metric: 2.00 / 3 (66.7%): 100%|##########| 3/3 [00:03<00:00,  1.21s/it]2026/12/16 02:53:54 INFO dspy.evaluate.evaluate: Average Metric: 2.0 / 3 (66.7%)
+Average Metric: 1.00 / 1 (100.0%):  17%|#6        | 1/6 [00:01<00:05,  1.08s/it]
+Average Metric: 2.00 / 2 (100.0%):  17%|#6        | 1/6 [00:02<00:05,  1.08s/it]
+Average Metric: 2.00 / 2 (100.0%):  33%|###3      | 2/6 [00:02<00:04,  1.04s/it]
+Average Metric: 2.50 / 3 (83.3%):  33%|###3      | 2/6 [00:03<00:04,  1.04s/it] 
+Average Metric: 2.50 / 3 (83.3%):  50%|#####     | 3/6 [00:03<00:03,  1.18s/it]
+Average Metric: 3.50 / 4 (87.5%):  50%|#####     | 3/6 [00:04<00:03,  1.18s/it]
+Average Metric: 3.50 / 4 (87.5%):  67%|######6   | 4/6 [00:04<00:02,  1.17s/it]
+Average Metric: 4.50 / 5 (90.0%):  67%|######6   | 4/6 [00:05<00:02,  1.17s/it]
+Average Metric: 4.50 / 5 (90.0%):  83%|########3 | 5/6 [00:05<00:01,  1.12s/it]
+Average Metric: 5.50 / 6 (91.7%):  83%|########3 | 5/6 [00:08<00:01,  1.12s/it]
+Average Metric: 5.50 / 6 (91.7%): 100%|##########| 6/6 [00:08<00:00,  1.86s/it]
+Average Metric: 5.50 / 6 (91.7%): 100%|##########| 6/6 [00:08<00:00,  1.49s/it]2026/12/16 02:54:03 INFO dspy.evaluate.evaluate: Average Metric: 5.5 / 6 (91.7%)
+2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 30: Accepted candidate (subsample score 1.5 -> 2.0); running full eval.
+2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 30: Valset score for new program: 0.9166666666666666 (coverage 6 / 6)
+2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 30: Val aggregate for new program: 0.9166666666666666
+2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 30: Individual valset scores for new program: {0: 0.5, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0}
+2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 30: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0}
+2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 30: Valset pareto front aggregate score: 1.0
+2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 30: Updated valset pareto front programs: {0: {2, 3, 4, 5}, 1: {0, 2, 3, 4, 6, 7}, 2: {0, 1, 2, 4, 5, 6, 7}, 3: {2, 4, 5, 6, 7}, 4: {0, 1, 2, 3, 5, 6, 7}, 5: {4, 6, 7}}
+2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 30: Best valset aggregate score so far: 0.9166666666666666
+2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 30: Best program as per aggregate score on valset: 2
+2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 30: Best score on valset: 0.9166666666666666
+2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 30: Linear pareto front program index: 2
+2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 30: New program candidate index: 7
+GEPA Optimization:  99%|#########9| 198/200 [05:57<00:03,  1.95s/rollouts]2026/12/16 02:54:03 INFO dspy.teleprompt.gepa.gepa: Iteration 31: No merge candidates found
+Average Metric: 1.50 / 2 (75.0%):  33%|###3      | 1/3 [00:01<00:02,  1.10s/it]
+Average Metric: 2.50 / 3 (83.3%): 100%|##########| 3/3 [00:02<00:00,  1.00s/it]
+2026/12/16 02:54:06 INFO dspy.teleprompt.gepa.gepa: Iteration 31: Selected program 7 score: 0.9166666666666666
+2026/12/16 02:54:14 INFO dspy.teleprompt.gepa.gepa: Iteration 31: Proposed new text for self: You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+When calculating the score:
+1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.
+2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee ranges).
+3. Verify that 'dbt' or 'Airflow' are explicitly present in the tech_stack before assigning points; other tools like Dataform do NOT count for this criterion.
+4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated score and the expected tier, recount the points step-by-step to identify the error.
+Important Notes:
+- The 'signal' category includes hiring, incident, funding, launch, expansion, or none. Only the first three (hiring, incident, funding) award 2 points; launch awards 1 point; expansion and none award 0 points.
+- Ensure that the employee count falls within the specified ranges to assign the correct points.
+- If the company has a cloud warehouse but lacks dbt or Airflow, do not award points for the tech stack criterion unless dbt or Airflow is explicitly mentioned.
+- Always verify the final score against the tier classification before providing the output.
+Domain-Specific Facts:
+- Pipewatch specifically monitors data pipelines and alerts when dashboards or reports break.
+- The rubric strictly excludes tools like Dataform from the 'dbt or Airflow' criterion; only explicit mentions of 'dbt' or 'Airflow' count.
+- Employee counts outside the ranges 20-49, 50-800, and 801-2000 yield 0 points.
+- Signal types 'hiring', 'incident', and 'funding' each award 2 points; 'launch' awards 1 point; 'expansion' and 'none' award 0 points.
+2026/12/16 02:54:14 INFO dspy.teleprompt.gepa.gepa: Iteration 31: New subsample score 2.5 is not better than old score 2.5, skipping
+GEPA Optimization:  99%|#########9| 198/200 [06:08<00:03,  1.86s/rollouts]
+wrote prompts/v3.yaml
+You qualify leads for Pipewatch, which monitors data pipelines and alerts when dashboards or reports break. Score with this rubric and add up points:
+- industry: B2B SaaS or Fintech 2; E-commerce or Logistics 1; other 0
+- employees: 50 to 800 gives 2; 20 to 49 or 801 to 2000 gives 1; else 0
+- a cloud warehouse (Snowflake, BigQuery, Databricks, Redshift) 2
+- dbt or Airflow 1
+- signal: hiring, incident or funding 2; launch 1; expansion or none 0
+Tier: A at 8 or more, B at 6 or 7, C at 4 or 5, D below 4.
+When calculating the score:
+1. Carefully parse the input profile to extract industry, employee count, tech stack, and signal details.
+2. Apply the rubric strictly: ensure you do not double-count items or miss specific thresholds (e.g., employee ranges).
+3. Verify that 'dbt' or 'Airflow' are explicitly present in the tech_stack before assigning points; other tools like Dataform do not count for this criterion.
+4. Ensure the total score matches the calculated tier exactly. If there is a discrepancy between your calculated score and the expected tier, recount the points step-by-step to identify the error.
