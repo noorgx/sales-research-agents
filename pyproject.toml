@@ -34,6 +34,9 @@ dev = [
     "pytest-asyncio>=0.25",
     "ruff>=0.8",
 ]
+tune = [
+    "dspy>=3.5",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
