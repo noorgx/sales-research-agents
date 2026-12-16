@@ -1,6 +1,6 @@
 """Runs the 200-case eval for one prompt set and one model.
 
-uv run python evals/run_eval.py --prompts v2 --llm ollama --model qwen3:4b
+uv run python evals/run_eval.py --prompts v2 --llm ollama --model qwen3.5:4b
 uv run python evals/run_eval.py --prompts v2 --llm claude --model claude-opus-5-5   (needs a key; costs money)
 
 Writes evals/results/<prompt version id>__<model>.json with per-case scores, the
@@ -46,7 +46,9 @@ def score_enrich(got: CompanyProfile, exp: dict) -> tuple[float, dict]:
         "employees": float(abs(got.employees - exp["employees"]) <= 0.1 * exp["employees"]),
         "hq_city": float(norm(got.hq_city) == norm(exp["hq_city"])),
         "tech_stack": jaccard,
-        "funding_stage": float(norm(exp["funding_stage"]) in norm(got.funding_stage) or norm(got.funding_stage) in norm(exp["funding_stage"])),
+        "funding_stage": float(
+            norm(exp["funding_stage"]) in norm(got.funding_stage) or norm(got.funding_stage) in norm(exp["funding_stage"])
+        ),
         "signal_type": float(got.signal_type == exp["signal_type"]),
         "decision_maker": float(norm(got.decision_maker.name) == norm(exp["decision_maker"]["name"])),
     }
@@ -84,7 +86,7 @@ def score_tier(got: str, exp: str) -> float:
 def make_llm(kind: str, model: str, recordings: Path | None):
     if kind == "claude":
         return ClaudeLLM(model=model)
-    base = OllamaLLM(model=model, base_url=os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434"))
+    base = OllamaLLM(model=model, base_url=os.environ.get("OLLAMA_URL", "http://127.0.0.1:11435"))
     if kind == "record":
         return ReplayLLM(recordings, "record", base)
     if kind == "replay":
@@ -96,7 +98,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompts", default="v2")
     ap.add_argument("--llm", default="ollama", choices=["ollama", "claude", "record", "replay"])
-    ap.add_argument("--model", default="qwen3:4b")
+    ap.add_argument("--model", default="qwen3.5:4b")
     ap.add_argument("--split", default="all", choices=["all", "train", "test"])
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--limit", type=int, default=0)
@@ -160,7 +162,11 @@ def main() -> None:
             elif case["task"] == "score":
                 s, u = agents.score(CompanyProfile.model_validate(case["profile"]), llm, ps)
                 charge(u)
-                out["score"], out["got"], out["expected"] = score_tier(s.tier, case["expected"]["tier"]), s.tier, case["expected"]["tier"]
+                out["score"], out["got"], out["expected"] = (
+                    score_tier(s.tier, case["expected"]["tier"]),
+                    s.tier,
+                    case["expected"]["tier"],
+                )
             else:
                 profile = CompanyProfile.model_validate(case["profile"])
                 draft, issues, us = agents.write(profile, case["tier"], llm, ps, style_notes=[], max_revisions=0)
@@ -192,10 +198,18 @@ def main() -> None:
         "llm": args.llm,
         "cases": len(results),
         "errors": sum(1 for r in results if "error" in r),
-        "score": {"all": agg(results), "train": agg([r for r in results if r["split"] == "train"]),
-                  "test": agg([r for r in results if r["split"] == "test"])},
-        "by_task": {t: {"all": agg([r for r in results if r["task"] == t]),
-                        "test": agg([r for r in results if r["task"] == t and r["split"] == "test"])} for t in tasks},
+        "score": {
+            "all": agg(results),
+            "train": agg([r for r in results if r["split"] == "train"]),
+            "test": agg([r for r in results if r["split"] == "test"]),
+        },
+        "by_task": {
+            t: {
+                "all": agg([r for r in results if r["task"] == t]),
+                "test": agg([r for r in results if r["task"] == t and r["split"] == "test"]),
+            }
+            for t in tasks
+        },
         "calls": len(usages),
         "tokens": {"input": tokens_in, "output": tokens_out},
         "cost_usd": round(sum(u.usd for u in usages), 4),

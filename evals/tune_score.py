@@ -58,7 +58,9 @@ def main() -> None:
     if args.claude:
         lm = dspy.LM("anthropic/claude-opus-5-5", max_tokens=4000)
     else:
-        lm = dspy.LM("openai/qwen3:4b", api_base="http://127.0.0.1:11434/v1", api_key="ollama-local", temperature=0, max_tokens=1200)
+        lm = dspy.LM(
+            "openai/qwen3.5:4b", api_base="http://127.0.0.1:11435/v1", api_key="ollama-local", temperature=0, max_tokens=1200
+        )
     dspy.configure(lm=lm)
 
     v2 = yaml.safe_load((PROMPTS / "v2.yaml").read_text(encoding="utf-8"))
@@ -76,7 +78,9 @@ def main() -> None:
     v3["name"] = "v3"
     v3["score"] = {"system": instructions + "\n", "user": v2["score"]["user"]}
     header = "# v2 with the scoring instructions optimized by DSPy GEPA on the train split (evals/tune_score.py).\n"
-    (PROMPTS / "v3.yaml").write_text(header + yaml.safe_dump(v3, sort_keys=False, allow_unicode=False, width=110), encoding="utf-8")
+    (PROMPTS / "v3.yaml").write_text(
+        header + yaml.safe_dump(v3, sort_keys=False, allow_unicode=False, width=110), encoding="utf-8"
+    )
     print("wrote prompts/v3.yaml")
     print(instructions)
 
