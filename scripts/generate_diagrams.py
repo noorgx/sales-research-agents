@@ -59,21 +59,33 @@ class Page:
         return self.add(
             f"rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor={FILL.get(color, '#FFFFFF')};strokeColor={color};"
             f"strokeWidth=1.5;fontSize={size};{'fontStyle=1;' if bold else ''}",
-            label, x, y, w, h,
+            label,
+            x,
+            y,
+            w,
+            h,
         )
 
     def db(self, label, x, y, w=120, h=74, color=DATA):
         return self.add(
             f"shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;html=1;whiteSpace=wrap;fillColor={FILL[color]};"
             f"strokeColor={color};strokeWidth=1.5;fontSize=11;",
-            label, x, y, w, h,
+            label,
+            x,
+            y,
+            w,
+            h,
         )
 
     def queue(self, label, x, y, w=150, h=48):
         return self.add(
             f"shape=mxgraph.basic.layered_rect;dx=8;html=1;whiteSpace=wrap;fillColor={FILL[DATA]};strokeColor={DATA};"
             "strokeWidth=1.5;fontSize=11;",
-            label, x, y, w, h,
+            label,
+            x,
+            y,
+            w,
+            h,
         )
 
     def redis(self, label, x, y, size=54):
@@ -84,19 +96,29 @@ class Page:
         return self.add(
             f"rounded=1;arcSize=3;html=1;fillColor=none;{'dashed=1;' if dashed else ''}strokeColor={color};strokeWidth=2;"
             f"verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontColor={color};fontSize=12;",
-            label, x, y, w, h,
+            label,
+            x,
+            y,
+            w,
+            h,
         )
 
     def aws_group(self, kind, label, x, y, w, h, stroke, dashed=False):
-        icons = {"cloud": "group_aws_cloud_alt", "region": "group_region", "vpc": "group_vpc2",
-                 "public": "group_security_group", "private": "group_security_group", "az": None}
+        icons = {
+            "cloud": "group_aws_cloud_alt",
+            "region": "group_region",
+            "vpc": "group_vpc2",
+            "public": "group_security_group",
+            "private": "group_security_group",
+            "az": None,
+        }
         icon = icons.get(kind)
         style = (
             f"points=[];outlineConnect=0;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;collapsible=0;"
             f"recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.{icon};strokeColor={stroke};fillColor=none;"
             f"verticalAlign=top;align=left;spacingLeft=30;fontColor={stroke};{'dashed=1;' if dashed else 'dashed=0;'}"
-            if icon else
-            f"rounded=0;html=1;fillColor=none;dashed=1;strokeColor={stroke};verticalAlign=top;align=center;fontColor={stroke};fontSize=12;fontStyle=1;"
+            if icon
+            else f"rounded=0;html=1;fillColor=none;dashed=1;strokeColor={stroke};verticalAlign=top;align=center;fontColor={stroke};fontSize=12;fontStyle=1;"
         )
         return self.add(style, label, x, y, w, h)
 
@@ -105,38 +127,62 @@ class Page:
             f"sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor={color};strokeColor=#ffffff;dashed=0;"
             f"verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;"
             f"shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.{res};labelBackgroundColor=#FFFFFF;",
-            label, x, y, size, size,
+            label,
+            x,
+            y,
+            size,
+            size,
         )
 
     def person(self, label, x, y):
         return self.add(
             "shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;"
             "strokeColor=#343A40;fillColor=#FFFFFF;",
-            label, x, y, 30, 56,
+            label,
+            x,
+            y,
+            30,
+            56,
         )
 
     def arrow(self, s, t, label="", color=GREY, dashed=False, points=None, both=False):
         return self.add(
             f"edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor={color};strokeWidth=1.5;"
             f"fontSize=10;labelBackgroundColor=#FFFFFF;{'dashed=1;' if dashed else ''}{'startArrow=block;startFill=1;' if both else ''}",
-            label, edge=True, src=s, tgt=t, points=points,
+            label,
+            edge=True,
+            src=s,
+            tgt=t,
+            points=points,
         )
 
     def line(self, s, t, label=""):
-        return self.add(f"endArrow=none;html=1;strokeColor={GREY};fontSize=10;labelBackgroundColor=#FFFFFF;", label, edge=True, src=s, tgt=t)
+        return self.add(
+            f"endArrow=none;html=1;strokeColor={GREY};fontSize=10;labelBackgroundColor=#FFFFFF;", label, edge=True, src=s, tgt=t
+        )
 
     def text(self, label, x, y, w=300, h=24, size=11, bold=False, color="#212529", align="left"):
         return self.add(
             f"text;html=1;whiteSpace=wrap;align={align};verticalAlign=middle;fontSize={size};fontColor={color};"
             f"{'fontStyle=1;' if bold else ''}",
-            label, x, y, w, h,
+            label,
+            x,
+            y,
+            w,
+            h,
         )
 
     def legend(self, x, y):
         self.text("Legend", x, y, 120, 20, 12, True)
-        for i, (c, t) in enumerate([(OURS, "Built in this repo"), (EXT, "Outside system / user tool"),
-                                    (DATA, "Data store / queue / cache"), (INFRA, "Hosting / CI / network"),
-                                    (RED, "Failure path")]):
+        for i, (c, t) in enumerate(
+            [
+                (OURS, "Built in this repo"),
+                (EXT, "Outside system / user tool"),
+                (DATA, "Data store / queue / cache"),
+                (INFRA, "Hosting / CI / network"),
+                (RED, "Failure path"),
+            ]
+        ):
             self.add(f"rounded=1;html=1;fillColor={FILL[c]};strokeColor={c};strokeWidth=1.5;", "", x, y + 26 + i * 22, 16, 14)
             self.text(t, x + 24, y + 21 + i * 22, 190, 22, 11)
 
@@ -144,30 +190,53 @@ class Page:
         h = 26 + 16 * len(fields)
         cid = self.add(
             f"swimlane;fontStyle=1;startSize=26;fillColor={FILL.get(color, '#fff')};strokeColor={color};html=1;fontSize=12;",
-            title, x, y, w, h,
+            title,
+            x,
+            y,
+            w,
+            h,
         )
-        self.add("text;html=1;align=left;verticalAlign=top;spacingLeft=6;fontSize=10;whiteSpace=wrap;",
-                 "<br>".join(fields), 0, 26, w, h - 26, parent=cid)
+        self.add(
+            "text;html=1;align=left;verticalAlign=top;spacingLeft=6;fontSize=10;whiteSpace=wrap;",
+            "<br>".join(fields),
+            0,
+            26,
+            w,
+            h - 26,
+            parent=cid,
+        )
         return cid
 
     def az(self, path, label, x, y, size=50):
         return self.add(
             f"image;aspect=fixed;html=1;points=[];align=center;fontSize=11;image=img/lib/azure2/{path}.svg;"
             "verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=#FFFFFF;",
-            label, x, y, size, size,
+            label,
+            x,
+            y,
+            size,
+            size,
         )
 
     def phone(self, label, x, y, color=OURS):
         return self.add(
             f"shape=mxgraph.android.phone2;strokeWidth=2;html=1;fillColor={FILL[color]};strokeColor={color};"
             "verticalLabelPosition=bottom;verticalAlign=top;fontSize=11;whiteSpace=wrap;",
-            label, x, y, 50, 90,
+            label,
+            x,
+            y,
+            50,
+            90,
         )
 
     def state(self, label, x, y, color=OURS, w=150, h=50):
         return self.add(
             f"rounded=1;arcSize=30;html=1;whiteSpace=wrap;fillColor={FILL[color]};strokeColor={color};fontSize=11;",
-            label, x, y, w, h,
+            label,
+            x,
+            y,
+            w,
+            h,
         )
 
     def dot(self, x, y):
@@ -188,9 +257,15 @@ pages = []
 
 
 def msg(p, xs, a, b, label, y, color="#212529"):
-    p.add(f"endArrow=block;endFill=1;html=1;strokeColor={color};fontSize=10;labelBackgroundColor=#FFFFFF;fontColor={color};", label, edge=True)
-    p.cells[-1] = p.cells[-1].replace('<mxGeometry relative="1" as="geometry"></mxGeometry>',
-        f'<mxGeometry relative="1" as="geometry"><mxPoint x="{xs[a]}" y="{y}" as="sourcePoint"/><mxPoint x="{xs[b]}" y="{y}" as="targetPoint"/></mxGeometry>')
+    p.add(
+        f"endArrow=block;endFill=1;html=1;strokeColor={color};fontSize=10;labelBackgroundColor=#FFFFFF;fontColor={color};",
+        label,
+        edge=True,
+    )
+    p.cells[-1] = p.cells[-1].replace(
+        '<mxGeometry relative="1" as="geometry"></mxGeometry>',
+        f'<mxGeometry relative="1" as="geometry"><mxPoint x="{xs[a]}" y="{y}" as="sourcePoint"/><mxPoint x="{xs[b]}" y="{y}" as="targetPoint"/></mxGeometry>',
+    )
 
 
 def lifelines(p, cols, top=90, gap=270, x0=60, height=780):
@@ -203,14 +278,14 @@ def lifelines(p, cols, top=90, gap=270, x0=60, height=780):
     return xs
 
 
-
-
 # ---------- 1. Context ----------
 p = Page("ctx", "1 System context", 1450, 720)
 p.title("System context (C4 level 1)", "Research agents draft outreach for a sales team; a person approves every email")
 rep = p.person("Sales rep (reviewer)", 60, 200)
 ops = p.person("Prompt engineer", 60, 480)
-app = p.box("<b>Sales research agents</b><br>LangGraph workflow, review screen,<br>prompt versions and evals", 420, 300, 330, 100, OURS)
+app = p.box(
+    "<b>Sales research agents</b><br>LangGraph workflow, review screen,<br>prompt versions and evals", 420, 300, 330, 100, OURS
+)
 claude = p.box("<b>Claude API</b><br>claude-opus-5-5, structured output", 880, 110, 300, 60, EXT)
 local = p.box("<b>Local model (Ollama, GPU)</b><br>qwen3.5:4b for tuning and evals", 880, 200, 300, 60, EXT)
 web = p.box("<b>Company websites</b><br>SearXNG / Tavily search, HTTP fetch;<br>offline corpus for tests", 880, 300, 300, 70, EXT)
@@ -232,7 +307,9 @@ p.title("Containers (C4 level 2)", "The API never runs model work; the worker ow
 p.group("Compose / ECS", 300, 90, 760, 620, OURS)
 webui = p.box("<b>Review screen</b><br>React 19, shadcn/ui, nginx :80", 340, 130, 260, 70, OURS)
 api = p.box("<b>API</b><br>FastAPI :8000<br>runs, review, prompts, /metrics", 340, 260, 260, 90, OURS)
-wk = p.box("<b>Worker</b><br>claims runs (SKIP LOCKED)<br>LangGraph: fan-out per lead,<br>interrupt at review", 680, 240, 300, 110, OURS)
+wk = p.box(
+    "<b>Worker</b><br>claims runs (SKIP LOCKED)<br>LangGraph: fan-out per lead,<br>interrupt at review", 680, 240, 300, 110, OURS
+)
 pg = p.db("<b>PostgreSQL 17</b><br>runs, sent_emails<br>LangGraph checkpoints<br>store: accounts, style", 520, 450, 240, 120)
 p.arrow(webui, api, "HTTP /api")
 p.arrow(api, pg, "SQL")
@@ -252,7 +329,9 @@ pages.append(p)
 
 # ---------- 3. Deployment ----------
 p = Page("dep", "3 Deployment", 1600, 860)
-p.title("Deployment on AWS (deploy/terraform)", "Private subnets for tasks and database; model and search keys in Secrets Manager")
+p.title(
+    "Deployment on AWS (deploy/terraform)", "Private subnets for tasks and database; model and search keys in Secrets Manager"
+)
 p.aws_group("cloud", "AWS us-east-1", 40, 90, 1180, 740, "#232F3E")
 p.aws_group("vpc", "VPC 10.50.0.0/16", 70, 140, 1120, 660, "#8C4FFF")
 p.aws_group("public", "Public subnets", 100, 190, 1060, 140, "#7AA116", dashed=True)
@@ -278,8 +357,14 @@ pages.append(p)
 # ---------- 4. Data flow ----------
 p = Page("flow", "4 Data flow", 1650, 700)
 p.title("One lead through the agents", "Facts keep their source URL; drafts never leave without a person")
-steps = [("Lead<br>company, domain", EXT), ("Account memory<br>fresh profile? skip research", DATA), ("Researcher<br>search 4 angles, fetch own-domain pages,<br>facts with URLs", OURS),
-         ("Analyst<br>profile (structured), tier vs rubric", OURS), ("Writer + critic<br>draft, 7 checks, one revision", OURS), ("Review<br>approve / edit / reject + note", EXT)]
+steps = [
+    ("Lead<br>company, domain", EXT),
+    ("Account memory<br>fresh profile? skip research", DATA),
+    ("Researcher<br>search 4 angles, fetch own-domain pages,<br>facts with URLs", OURS),
+    ("Analyst<br>profile (structured), tier vs rubric", OURS),
+    ("Writer + critic<br>draft, 7 checks, one revision", OURS),
+    ("Review<br>approve / edit / reject + note", EXT),
+]
 prev = None
 for i, (label, color) in enumerate(steps):
     x = 40 + i * 265
@@ -291,12 +376,23 @@ style = p.db("Style memory<br>reviewer notes", 1100, 380, 200, 80)
 sent = p.db("sent_emails<br>(run, domain) unique", 1350, 380, 200, 80)
 p.arrow(prev, style, "notes on edit / reject", points=[(1430, 320), (1200, 320)])
 p.arrow(prev, sent, "approved", points=[(1540, 340), (1450, 340)])
-p.text("Guardrails: facts citing a page that was not fetched are dropped; tier C and D get no email; the run stops calling models at its budget.", 40, 520, 1400, 24, 11, color="#C92A2A")
+p.text(
+    "Guardrails: facts citing a page that was not fetched are dropped; tier C and D get no email; the run stops calling models at its budget.",
+    40,
+    520,
+    1400,
+    24,
+    11,
+    color="#C92A2A",
+)
 pages.append(p)
 
 # ---------- 5. Sequence ----------
 p = Page("seq", "5 Sequence", 1700, 1000)
-p.title("Sequence: a run with review, failure and resume", "Model errors stop at the lead; a worker crash is recovered from the checkpoint")
+p.title(
+    "Sequence: a run with review, failure and resume",
+    "Model errors stop at the lead; a worker crash is recovered from the checkpoint",
+)
 xs = lifelines(p, [("Rep", EXT), ("API", OURS), ("Postgres", DATA), ("Worker", OURS), ("Model", EXT), ("SMTP", EXT)], height=860)
 y = 160
 for a, b, label, color in [
@@ -327,24 +423,80 @@ rep = p.person("Sales rep", 60, 240)
 eng = p.person("Prompt engineer", 60, 600)
 p.group("Sales research agents", 260, 90, 860, 700, OURS)
 UC = "ellipse;html=1;whiteSpace=wrap;fontSize=11;fillColor=#E7F5FF;strokeColor=#1971C2;"
-for i, t in enumerate(["Paste a lead list and start a run", "See profile, tier and sources per lead", "Edit or approve a draft",
-                       "Reject with a note the writer learns from", "See what the run cost per step"]):
+for i, t in enumerate(
+    [
+        "Paste a lead list and start a run",
+        "See profile, tier and sources per lead",
+        "Edit or approve a draft",
+        "Reject with a note the writer learns from",
+        "See what the run cost per step",
+    ]
+):
     p.line(rep, p.add(UC, t, 300, 120 + i * 72, 340, 56))
-for i, t in enumerate(["Compare prompt versions on the test set", "Tune a step with DSPy on the train split", "Switch the model (Claude, local)"]):
+for i, t in enumerate(
+    ["Compare prompt versions on the test set", "Tune a step with DSPy on the train split", "Switch the model (Claude, local)"]
+):
     p.line(eng, p.add(UC, t, 300, 540 + i * 72, 340, 56))
 pages.append(p)
 
 # ---------- 7. Modules ----------
 p = Page("mod", "7 Modules", 1600, 820)
 p.title("Modules (C4 level 4)", "Agents are plain functions over ports; LangGraph only wires them")
-p.table("domain.py", ["Lead, Fact, ResearchNotes", "CompanyProfile, Score, Draft", "ReviewDecision", "check_draft(draft, profile)"], 60, 110, OURS, 300)
-p.table("agents.py", ["gather_sources(lead, search, fetch)", "research(...) -> ResearchNotes", "enrich(...) -> CompanyProfile", "score(...) -> Score", "write(...) -> Draft, issues"], 400, 110, OURS, 320)
-p.table("graph.py", ["build_graph(deps, checkpointer)", "fan_out -> Send per lead", "lead_node: memory, budget", "review: interrupt()", "send: idempotent outbox"], 760, 110, OURS, 300)
-p.table("<<port>> LLM", ["structured(step, system, user, schema)", "ClaudeLLM | OllamaLLM | ReplayLLM", "TracedLLM (Langfuse, Prometheus)"], 400, 340, EXT, 320)
+p.table(
+    "domain.py",
+    ["Lead, Fact, ResearchNotes", "CompanyProfile, Score, Draft", "ReviewDecision", "check_draft(draft, profile)"],
+    60,
+    110,
+    OURS,
+    300,
+)
+p.table(
+    "agents.py",
+    [
+        "gather_sources(lead, search, fetch)",
+        "research(...) -> ResearchNotes",
+        "enrich(...) -> CompanyProfile",
+        "score(...) -> Score",
+        "write(...) -> Draft, issues",
+    ],
+    400,
+    110,
+    OURS,
+    320,
+)
+p.table(
+    "graph.py",
+    [
+        "build_graph(deps, checkpointer)",
+        "fan_out -> Send per lead",
+        "lead_node: memory, budget",
+        "review: interrupt()",
+        "send: idempotent outbox",
+    ],
+    760,
+    110,
+    OURS,
+    300,
+)
+p.table(
+    "<<port>> LLM",
+    ["structured(step, system, user, schema)", "ClaudeLLM | OllamaLLM | ReplayLLM", "TracedLLM (Langfuse, Prometheus)"],
+    400,
+    340,
+    EXT,
+    320,
+)
 p.table("<<port>> Search / Fetcher", ["CorpusWeb (BM25)", "SearxngSearch, TavilySearch", "HttpFetcher"], 760, 340, EXT, 300)
 p.table("prompts/", ["v1.yaml, v2.yaml, v3.yaml", "version id = name + sha256[:8]"], 60, 340, DATA, 300)
 p.table("runs.py + db.py", ["create (idempotency key)", "claim SKIP LOCKED, park", "submit_review"], 1100, 110, OURS, 280)
-p.table("evals/", ["build_dataset.py (200 cases)", "run_eval.py (score + cost)", "tune_score.py (DSPy GEPA)", "promptfooconfig.yaml"], 1100, 340, DATA, 280)
+p.table(
+    "evals/",
+    ["build_dataset.py (200 cases)", "run_eval.py (score + cost)", "tune_score.py (DSPy GEPA)", "promptfooconfig.yaml"],
+    1100,
+    340,
+    DATA,
+    280,
+)
 p.table("costs.py", ["Usage(model, step, tokens)", "Ledger(budget_usd)", "PRICES per model"], 60, 540, OURS, 300)
 p.legend(1240, 600)
 pages.append(p)
@@ -352,10 +504,34 @@ pages.append(p)
 # ---------- 8. ERD ----------
 p = Page("erd", "8 ERD", 1500, 760)
 p.title("Data (PostgreSQL)", "Our tables plus the ones LangGraph manages")
-runs_t = p.table("runs", ["PK id uuid", "idempotency_key UNIQUE", "status CHECK (6 values)", "prompt_set", "leads jsonb (array)", "decisions jsonb", "cost_usd numeric(12,6)", "attempts, locked_until", "INDEX claim (status, created_at)"], 60, 110)
+runs_t = p.table(
+    "runs",
+    [
+        "PK id uuid",
+        "idempotency_key UNIQUE",
+        "status CHECK (6 values)",
+        "prompt_set",
+        "leads jsonb (array)",
+        "decisions jsonb",
+        "cost_usd numeric(12,6)",
+        "attempts, locked_until",
+        "INDEX claim (status, created_at)",
+    ],
+    60,
+    110,
+)
 sent_t = p.table("sent_emails", ["PK key = run_id:domain", "to_domain, subject", "sent_at"], 60, 400)
-cp_t = p.table("checkpoints (LangGraph)", ["thread_id = run id", "checkpoint, metadata", "+ checkpoint_writes, _blobs"], 420, 110, INFRA, 280)
-st_t = p.table("store (LangGraph)", ["prefix: accounts.<domain>", "  profile, notes, at, prompt_set", "prefix: style", "  reviewer notes"], 420, 330, INFRA, 280)
+cp_t = p.table(
+    "checkpoints (LangGraph)", ["thread_id = run id", "checkpoint, metadata", "+ checkpoint_writes, _blobs"], 420, 110, INFRA, 280
+)
+st_t = p.table(
+    "store (LangGraph)",
+    ["prefix: accounts.<domain>", "  profile, notes, at, prompt_set", "prefix: style", "  reviewer notes"],
+    420,
+    330,
+    INFRA,
+    280,
+)
 p.arrow(runs_t, cp_t, "1:1 by thread_id")
 p.arrow(runs_t, sent_t, "1:n by key prefix")
 pages.append(p)

@@ -40,8 +40,11 @@ def call_api(prompt, options, context):
         return {"error": str(e)}
     return {
         "output": score.tier,
-        "tokenUsage": {"prompt": usage.input_tokens, "completion": usage.output_tokens,
-                       "total": usage.input_tokens + usage.output_tokens},
+        "tokenUsage": {
+            "prompt": usage.input_tokens,
+            "completion": usage.output_tokens,
+            "total": usage.input_tokens + usage.output_tokens,
+        },
         "cost": usage.usd,
         "metadata": {"reasons": score.reasons, "prompt_version": ps.version_id},
     }

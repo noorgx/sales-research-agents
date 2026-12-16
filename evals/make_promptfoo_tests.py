@@ -11,8 +11,10 @@ tests = [
     {
         "description": r["id"],
         "vars": {"profile": json.dumps(r["profile"]), "expected": r["expected"]["tier"]},
-        "assert": [{"type": "equals", "value": r["expected"]["tier"], "metric": "exact tier"},
-                   {"type": "python", "value": "file://tier_distance.py", "metric": "tier within one"}],
+        "assert": [
+            {"type": "equals", "value": r["expected"]["tier"], "metric": "exact tier"},
+            {"type": "python", "value": "file://tier_distance.py", "metric": "tier within one"},
+        ],
     }
     for r in rows
     if r["task"] == "score" and r["split"] == "test"
