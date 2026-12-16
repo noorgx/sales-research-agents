@@ -33,7 +33,8 @@ def test_guardrails_catch_common_failures():
 
 
 def test_em_dash_is_flagged():
-    assert any("\u2014" in i for i in check_draft(Draft(subject="x", body=GOOD.replace(", which", " \u2014 which")), PROFILE))
+    em_dash = "\u2014"
+    assert any(em_dash in i for i in check_draft(Draft(subject="x", body=GOOD.replace(", which", f" {em_dash} which")), PROFILE))
 
 
 def test_cost_and_budget():
@@ -60,3 +61,9 @@ def test_numbers_must_come_from_the_profile():
     assert any("106" in i for i in check_draft(Draft(subject="x", body=stale), PROFILE))
     current = GOOD.replace("which usually means", "with 140 people today, which usually means")
     assert check_draft(Draft(subject="Your new Head of Data", body=current), PROFILE) == []
+
+
+def test_placeholder_in_subject_is_flagged():
+    # Found on the review screen: "New Head of Data at [Company Name]"
+    issues = check_draft(Draft(subject="New Head of Data at [Company Name]", body=GOOD), PROFILE)
+    assert any("placeholder" in i for i in issues)

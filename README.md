@@ -34,7 +34,17 @@ default; its numbers need an API key and a spending yes (todo below).
 
 ## Screenshots
 
-SCREENSHOTS
+A real run on `qwen3.5:4b`, prompts v3, six companies:
+
+| | |
+|---|---|
+| ![Runs](docs/screenshots/01-runs.png) Start a run, see status and cost | ![Review](docs/screenshots/03-review.png) Drafts with tier, reasons and guardrail flags |
+| ![Decisions](docs/screenshots/04-review-decisions.png) Reviewer fixes a wrong fact and rejects a placeholder with a note | ![Done](docs/screenshots/05-run-done.png) After review: sent, rejected, not drafted |
+| ![Mailpit](docs/screenshots/06-mailpit.png) Only the two approved emails reached SMTP | ![Evals](docs/screenshots/07-prompt-evals.png) Prompt versions on the test set |
+
+Full review page with sources and cost by step: [docs/screenshots/02-review-full.png](docs/screenshots/02-review-full.png).
+In this run the reviewer caught two things the agents got wrong: Harborstack's draft claimed hiring when the company had
+launched a portal, and Tidalgrid's subject still read "[Company Name]" (the placeholder check now covers subjects too).
 
 ## How it works
 

@@ -111,7 +111,7 @@ def check_draft(draft: Draft, profile: CompanyProfile, company: str | None = Non
         issues.append("does not mention the buying signal")
     if "?" not in draft.body:
         issues.append("no question as a call to action")
-    if re.search(r"\[[^\]]*\]|\{[^}]*\}", draft.body):
+    if re.search(r"\[[^\]]*\]|\{[^}]*\}", draft.subject + " " + draft.body):
         issues.append("contains a placeholder like [Your Name]")
     # Every number in the email must come from the current profile (stale or invented figures fail).
     known = (
