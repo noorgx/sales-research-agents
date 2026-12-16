@@ -52,14 +52,21 @@ def load_cases(split: str) -> list[dspy.Example]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--claude", action="store_true")
-    ap.add_argument("--auto", default="light", choices=["light", "medium", "heavy"])
+    ap.add_argument("--metric-calls", type=int, default=200)
     args = ap.parse_args()
 
     if args.claude:
         lm = dspy.LM("anthropic/claude-opus-5-5", max_tokens=4000)
     else:
         lm = dspy.LM(
-            "openai/qwen3.5:4b", api_base="http://127.0.0.1:11435/v1", api_key="ollama-local", temperature=0, max_tokens=1200
+            "openai/qwen3.5:4b",
+            api_base="http://127.0.0.1:11435/v1",
+            api_key="ollama-local",
+            temperature=0,
+            max_tokens=1500,
+            # Thinking is on by default on the OpenAI-compatible route; it spent the whole budget
+            # thinking and returned empty answers. The native route used elsewhere sends think=false.
+            reasoning_effort="none",
         )
     dspy.configure(lm=lm)
 
@@ -69,7 +76,7 @@ def main() -> None:
     train = load_cases("train")
     # GEPA reads the metric's feedback and proposes better instructions; it needs a val set,
     # so the 20 train companies are split 14/6. Test companies are never seen here.
-    optimizer = dspy.GEPA(metric=metric, reflection_lm=lm, auto=args.auto, track_stats=True)
+    optimizer = dspy.GEPA(metric=metric, reflection_lm=lm, max_metric_calls=args.metric_calls, track_stats=True)
     tuned = optimizer.compile(student, trainset=train[:14], valset=train[14:])
     tuned.save(str(ROOT / "evals/results/dspy-score-program.json"), save_program=False)
 
