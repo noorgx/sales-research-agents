@@ -1,5 +1,5 @@
 """Prompt tuning with DSPy: optimizes the lead scoring instructions on the train split
-and writes the result as prompt set v3 (other steps copied from v2).
+and writes prompt set v3 (other steps taken per step from v1 and v2 by eval results).
 
 uv run --group tune python evals/tune_score.py              # local model through Ollama
 uv run --group tune python evals/tune_score.py --claude     # needs a key; costs money
@@ -74,10 +74,20 @@ def main() -> None:
     tuned.save(str(ROOT / "evals/results/dspy-score-program.json"), save_program=False)
 
     instructions = tuned.signature.instructions.strip()
-    v3 = dict(v2)
-    v3["name"] = "v3"
-    v3["score"] = {"system": instructions + "\n", "user": v2["score"]["user"]}
-    header = "# v2 with the scoring instructions optimized by DSPy GEPA on the train split (evals/tune_score.py).\n"
+    v1 = yaml.safe_load((PROMPTS / "v1.yaml").read_text(encoding="utf-8"))
+    # Per step, the better of v1 and v2 on the TRAIN split (test is never used for choices):
+    # v1 research and enrich (v2's longer research prompt lowered news recall), v2 write.
+    v3 = {
+        "name": "v3",
+        "research": v1["research"],
+        "enrich": v1["enrich"],
+        "score": {"system": instructions + "\n", "user": v2["score"]["user"]},
+        "write": v2["write"],
+    }
+    header = (
+        "# v3: research and enrich from v1, write from v2 (better per step on the train split),\n"
+        "# scoring instructions optimized by DSPy GEPA on the train split (evals/tune_score.py).\n"
+    )
     (PROMPTS / "v3.yaml").write_text(
         header + yaml.safe_dump(v3, sort_keys=False, allow_unicode=False, width=110), encoding="utf-8"
     )
