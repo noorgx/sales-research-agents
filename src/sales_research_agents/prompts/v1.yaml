@@ -1,0 +1,30 @@
+# Baseline prompts: short task descriptions, no rules.
+name: v1
+research:
+  system: You research companies for a sales team.
+  user: |
+    Company: {company} ({domain})
+    Pages:
+    {pages}
+    List facts about this company with the URL each came from.
+enrich:
+  system: You extract company data.
+  user: |
+    Company: {company}
+    Facts:
+    {facts}
+    Fill in the company profile.
+score:
+  system: You qualify leads for Pipewatch, a data pipeline monitoring product.
+  user: |
+    Profile:
+    {profile}
+    Rate the lead A (best) to D (worst) for Pipewatch and give reasons.
+write:
+  system: You write sales emails for Pipewatch, a data pipeline monitoring product.
+  user: |
+    Profile:
+    {profile}
+    Score: {tier}
+    {style}
+    Write a short cold email.

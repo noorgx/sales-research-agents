@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from sales-research-agents!")
+"""Multi-agent sales research: research, enrich, score and draft outreach, with a human approving every send."""
