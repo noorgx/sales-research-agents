@@ -1,0 +1,16 @@
+# Lead scoring, prompt version against prompt version, on the 20 test-split companies.
+# npx promptfoo@0.128.0 eval -c evals/promptfooconfig.yaml --no-cache -o artifacts/promptfoo.json
+description: Lead tier by prompt version (qwen3.5:4b, replayed from run_eval.py)
+prompts:
+  - "{{profile}}"
+providers:
+  - id: file://promptfoo_provider.py
+    label: v1
+    config: { prompt_set: v1 }
+  - id: file://promptfoo_provider.py
+    label: v2
+    config: { prompt_set: v2 }
+  - id: file://promptfoo_provider.py
+    label: v3
+    config: { prompt_set: v3 }
+tests: file://promptfoo_tests.yaml

@@ -1,0 +1,240 @@
+- description: co-21-score
+  vars:
+    profile: '{"industry": "B2B SaaS", "employees": 90, "hq_city": "Austin", "tech_stack": ["Databricks", "Spark", "dbt"], "funding_stage": "Series B", "signal_type": "funding", "signal_detail": "Brightmetrics
+      raised a Series B round of $15M", "pain_point": "data pipelines break silently", "decision_maker": {"name": "Chloe Novak", "title": "VP Data"}}'
+    expected: A
+  assert:
+  - type: equals
+    value: A
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-22-score
+  vars:
+    profile: '{"industry": "B2B SaaS", "employees": 950, "hq_city": "Leeds", "tech_stack": ["Snowflake", "Fivetran", "Looker"], "funding_stage": "Private equity backed", "signal_type": "launch", "signal_detail":
+      "Northloom launched a self-serve analytics portal", "pain_point": "data pipelines break silently", "decision_maker": {"name": "Ben Eze", "title": "Director of Data Engineering"}}'
+    expected: B
+  assert:
+  - type: equals
+    value: B
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-23-score
+  vars:
+    profile: '{"industry": "B2B SaaS", "employees": 3200, "hq_city": "Toronto", "tech_stack": ["Redshift", "Airflow", "Looker"], "funding_stage": "Series C", "signal_type": "launch", "signal_detail": "Quillforge
+      launched an API for partners", "pain_point": "slow month-end reporting", "decision_maker": {"name": "Grace Fischer", "title": "CTO"}}'
+    expected: B
+  assert:
+  - type: equals
+    value: B
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-24-score
+  vars:
+    profile: '{"industry": "Logistics", "employees": 950, "hq_city": "Austin", "tech_stack": ["Postgres", "Metabase"], "funding_stage": "Series A", "signal_type": "launch", "signal_detail": "Harborflow
+      launched a self-serve analytics portal", "pain_point": "manual CSV exports between tools", "decision_maker": {"name": "Hugo Alvarez", "title": "COO"}}'
+    expected: D
+  assert:
+  - type: equals
+    value: D
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-25-score
+  vars:
+    profile: '{"industry": "B2B SaaS", "employees": 950, "hq_city": "Chicago", "tech_stack": ["MySQL", "Excel"], "funding_stage": "Bootstrapped", "signal_type": "funding", "signal_detail": "Cinderstack
+      raised a Series C round of $65M", "pain_point": "manual CSV exports between tools", "decision_maker": {"name": "Elena Alvarez", "title": "VP Data"}}'
+    expected: C
+  assert:
+  - type: equals
+    value: C
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-26-score
+  vars:
+    profile: '{"industry": "Healthcare", "employees": 3200, "hq_city": "Dublin", "tech_stack": ["Snowflake", "Fivetran", "Looker"], "funding_stage": "Seed", "signal_type": "launch", "signal_detail": "Maplenest
+      launched a self-serve analytics portal", "pain_point": "no owner for data quality", "decision_maker": {"name": "Liam Fischer", "title": "CTO"}}'
+    expected: D
+  assert:
+  - type: equals
+    value: D
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-27-score
+  vars:
+    profile: '{"industry": "Manufacturing", "employees": 1400, "hq_city": "Lisbon", "tech_stack": ["Databricks", "Spark", "dbt"], "funding_stage": "Series A", "signal_type": "hiring", "signal_detail": "Signalledger
+      is hiring a Senior Data Engineer", "pain_point": "no owner for data quality", "decision_maker": {"name": "Elena Brennan", "title": "Head of Analytics"}}'
+    expected: B
+  assert:
+  - type: equals
+    value: B
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-28-score
+  vars:
+    profile: '{"industry": "Logistics", "employees": 320, "hq_city": "Chicago", "tech_stack": ["Snowflake", "dbt", "Airflow"], "funding_stage": "Private equity backed", "signal_type": "incident", "signal_detail":
+      "Emberworks apologised for a reporting outage that delayed customer invoices", "pain_point": "no owner for data quality", "decision_maker": {"name": "Liam Novak", "title": "CTO"}}'
+    expected: A
+  assert:
+  - type: equals
+    value: A
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-29-score
+  vars:
+    profile: '{"industry": "Healthcare", "employees": 90, "hq_city": "Lisbon", "tech_stack": ["MySQL", "Excel"], "funding_stage": "Series C", "signal_type": "funding", "signal_detail": "Tidalpath raised
+      a Series B round of $8M", "pain_point": "dashboards disagree with finance numbers", "decision_maker": {"name": "Grace Haddad", "title": "Head of Analytics"}}'
+    expected: C
+  assert:
+  - type: equals
+    value: C
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-30-score
+  vars:
+    profile: '{"industry": "Fintech", "employees": 320, "hq_city": "Dublin", "tech_stack": ["Snowflake", "Fivetran", "Looker"], "funding_stage": "Series A", "signal_type": "incident", "signal_detail": "Granitegrid
+      apologised for a reporting outage that delayed customer invoices", "pain_point": "no owner for data quality", "decision_maker": {"name": "Kira Moreau", "title": "Head of Analytics"}}'
+    expected: A
+  assert:
+  - type: equals
+    value: A
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-31-score
+  vars:
+    profile: '{"industry": "Fintech", "employees": 600, "hq_city": "Toronto", "tech_stack": ["Snowflake", "dbt", "Airflow"], "funding_stage": "Series A", "signal_type": "funding", "signal_detail": "Coppermetrics
+      raised a Series C round of $40M", "pain_point": "dashboards disagree with finance numbers", "decision_maker": {"name": "Omar Fischer", "title": "Head of Analytics"}}'
+    expected: A
+  assert:
+  - type: equals
+    value: A
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-32-score
+  vars:
+    profile: '{"industry": "Healthcare", "employees": 600, "hq_city": "Chicago", "tech_stack": ["Databricks", "Spark", "dbt"], "funding_stage": "Seed", "signal_type": "expansion", "signal_detail": "Orbitloom
+      opened a new office in Lisbon", "pain_point": "data pipelines break silently", "decision_maker": {"name": "Dev Lopez", "title": "COO"}}'
+    expected: C
+  assert:
+  - type: equals
+    value: C
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-33-score
+  vars:
+    profile: '{"industry": "Logistics", "employees": 65, "hq_city": "Austin", "tech_stack": ["BigQuery", "dbt", "Fivetran"], "funding_stage": "Series B", "signal_type": "funding", "signal_detail": "Willowforge
+      raised a Series B round of $65M", "pain_point": "dashboards disagree with finance numbers", "decision_maker": {"name": "Dev Moreau", "title": "Director of Data Engineering"}}'
+    expected: A
+  assert:
+  - type: equals
+    value: A
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-34-score
+  vars:
+    profile: '{"industry": "Fintech", "employees": 950, "hq_city": "Dublin", "tech_stack": ["Databricks", "Spark", "dbt"], "funding_stage": "Private equity backed", "signal_type": "hiring", "signal_detail":
+      "Summitflow is hiring a Head of Data", "pain_point": "data pipelines break silently", "decision_maker": {"name": "Jonah Garcia", "title": "VP Data"}}'
+    expected: A
+  assert:
+  - type: equals
+    value: A
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-35-score
+  vars:
+    profile: '{"industry": "Logistics", "employees": 25, "hq_city": "Manchester", "tech_stack": ["Redshift", "Airflow", "Looker"], "funding_stage": "Series B", "signal_type": "funding", "signal_detail":
+      "Lumenstack raised a Series C round of $40M", "pain_point": "manual CSV exports between tools", "decision_maker": {"name": "Liam Lopez", "title": "Director of Data Engineering"}}'
+    expected: B
+  assert:
+  - type: equals
+    value: B
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-36-score
+  vars:
+    profile: '{"industry": "Manufacturing", "employees": 210, "hq_city": "Amsterdam", "tech_stack": ["Snowflake", "dbt", "Airflow"], "funding_stage": "Private equity backed", "signal_type": "launch", "signal_detail":
+      "Junipernest launched real-time dashboards for customers", "pain_point": "manual CSV exports between tools", "decision_maker": {"name": "Chloe Ivanova", "title": "CTO"}}'
+    expected: B
+  assert:
+  - type: equals
+    value: B
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-37-score
+  vars:
+    profile: '{"industry": "Healthcare", "employees": 65, "hq_city": "Lisbon", "tech_stack": ["Redshift", "Airflow", "Looker"], "funding_stage": "Series A", "signal_type": "launch", "signal_detail": "Atlasledger
+      launched real-time dashboards for customers", "pain_point": "manual CSV exports between tools", "decision_maker": {"name": "Omar Dubois", "title": "Head of Analytics"}}'
+    expected: B
+  assert:
+  - type: equals
+    value: B
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-38-score
+  vars:
+    profile: '{"industry": "B2B SaaS", "employees": 950, "hq_city": "Austin", "tech_stack": ["Snowflake", "dbt", "Airflow"], "funding_stage": "Series C", "signal_type": "launch", "signal_detail": "Beaconworks
+      launched an API for partners", "pain_point": "dashboards disagree with finance numbers", "decision_maker": {"name": "Kira Costa", "title": "VP Data"}}'
+    expected: B
+  assert:
+  - type: equals
+    value: B
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-39-score
+  vars:
+    profile: '{"industry": "Manufacturing", "employees": 320, "hq_city": "Berlin", "tech_stack": ["BigQuery", "dbt", "Fivetran"], "funding_stage": "Series C", "signal_type": "incident", "signal_detail":
+      "Cobaltpath apologised for a reporting outage that delayed customer invoices", "pain_point": "manual CSV exports between tools", "decision_maker": {"name": "Grace Brennan", "title": "CTO"}}'
+    expected: B
+  assert:
+  - type: equals
+    value: B
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one
+- description: co-40-score
+  vars:
+    profile: '{"industry": "B2B SaaS", "employees": 1400, "hq_city": "Toronto", "tech_stack": ["Postgres", "Metabase"], "funding_stage": "Private equity backed", "signal_type": "launch", "signal_detail":
+      "Ferngrid launched an API for partners", "pain_point": "dashboards disagree with finance numbers", "decision_maker": {"name": "Femi Costa", "title": "Head of Analytics"}}'
+    expected: C
+  assert:
+  - type: equals
+    value: C
+    metric: exact tier
+  - type: python
+    value: file://tier_distance.py
+    metric: tier within one

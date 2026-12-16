@@ -6,5 +6,6 @@ COPY . .
 RUN npm run build
 
 FROM nginx:1.29-alpine
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY templates /etc/nginx/templates
+ENV API_UPSTREAM=http://api:8000
 COPY --from=build /web/dist /usr/share/nginx/html
