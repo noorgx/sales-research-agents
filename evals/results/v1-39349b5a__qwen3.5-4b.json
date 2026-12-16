@@ -1,13 +1,13 @@
 {
  "prompt_version": "v1-39349b5a",
  "model": "qwen3.5:4b",
- "llm": "record",
+ "llm": "replay",
  "cases": 200,
  "errors": 0,
  "score": {
-  "all": 0.833,
+  "all": 0.834,
   "train": 0.821,
-  "test": 0.844
+  "test": 0.846
  },
  "by_task": {
   "enrich": {
@@ -27,18 +27,18 @@
    "test": 0.65
   },
   "write": {
-   "all": 0.8,
-   "test": 0.771
+   "all": 0.806,
+   "test": 0.781
   }
  },
- "calls": 162,
+ "calls": 160,
  "tokens": {
-  "input": 36598,
-  "output": 38925
+  "input": 36114,
+  "output": 38458
  },
  "cost_usd": 0.0,
- "estimated_cost_on_claude_opus_5_5_usd": 0.9249,
- "seconds": 422.0,
+ "estimated_cost_on_claude_opus_5_5_usd": 0.9136,
+ "seconds": 0.0,
  "results": [
   {
    "id": "co-01-enrich",
@@ -54,7 +54,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 10.97
+   "seconds": 0.0
   },
   {
    "id": "co-02-enrich",
@@ -70,7 +70,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.09
+   "seconds": 0.0
   },
   {
    "id": "co-03-enrich",
@@ -86,7 +86,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.14
+   "seconds": 0.0
   },
   {
    "id": "co-04-enrich",
@@ -102,7 +102,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.83
+   "seconds": 0.0
   },
   {
    "id": "co-05-enrich",
@@ -118,7 +118,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.6
+   "seconds": 0.0
   },
   {
    "id": "co-06-enrich",
@@ -134,7 +134,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.78
+   "seconds": 0.0
   },
   {
    "id": "co-07-enrich",
@@ -150,7 +150,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 11.42
+   "seconds": 0.0
   },
   {
    "id": "co-08-enrich",
@@ -166,7 +166,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 11.44
+   "seconds": 0.0
   },
   {
    "id": "co-09-enrich",
@@ -182,7 +182,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.47
+   "seconds": 0.0
   },
   {
    "id": "co-10-enrich",
@@ -198,7 +198,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.43
+   "seconds": 0.0
   },
   {
    "id": "co-11-enrich",
@@ -214,7 +214,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.22
+   "seconds": 0.0
   },
   {
    "id": "co-12-enrich",
@@ -230,7 +230,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.12
+   "seconds": 0.0
   },
   {
    "id": "co-13-enrich",
@@ -246,7 +246,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 11.92
+   "seconds": 0.0
   },
   {
    "id": "co-14-enrich",
@@ -262,7 +262,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.07
+   "seconds": 0.0
   },
   {
    "id": "co-15-enrich",
@@ -278,7 +278,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.66
+   "seconds": 0.0
   },
   {
    "id": "co-16-enrich",
@@ -294,7 +294,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.75
+   "seconds": 0.0
   },
   {
    "id": "co-17-enrich",
@@ -310,7 +310,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.74
+   "seconds": 0.0
   },
   {
    "id": "co-18-enrich",
@@ -326,7 +326,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.6
+   "seconds": 0.0
   },
   {
    "id": "co-19-enrich",
@@ -342,7 +342,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.05
+   "seconds": 0.0
   },
   {
    "id": "co-20-enrich",
@@ -358,7 +358,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 11.85
+   "seconds": 0.0
   },
   {
    "id": "co-21-enrich",
@@ -374,7 +374,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.22
+   "seconds": 0.0
   },
   {
    "id": "co-22-enrich",
@@ -390,7 +390,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.6
+   "seconds": 0.0
   },
   {
    "id": "co-23-enrich",
@@ -406,7 +406,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.85
+   "seconds": 0.0
   },
   {
    "id": "co-24-enrich",
@@ -422,7 +422,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.64
+   "seconds": 0.0
   },
   {
    "id": "co-25-enrich",
@@ -438,7 +438,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.64
+   "seconds": 0.0
   },
   {
    "id": "co-26-enrich",
@@ -454,7 +454,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.64
+   "seconds": 0.0
   },
   {
    "id": "co-27-enrich",
@@ -470,7 +470,7 @@
     "signal_type": 1.0,
     "decision_maker": 0.0
    },
-   "seconds": 12.2
+   "seconds": 0.0
   },
   {
    "id": "co-28-enrich",
@@ -486,7 +486,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.27
+   "seconds": 0.0
   },
   {
    "id": "co-29-enrich",
@@ -502,7 +502,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.53
+   "seconds": 0.0
   },
   {
    "id": "co-30-enrich",
@@ -518,7 +518,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.5
+   "seconds": 0.0
   },
   {
    "id": "co-31-enrich",
@@ -534,7 +534,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.62
+   "seconds": 0.0
   },
   {
    "id": "co-32-enrich",
@@ -550,7 +550,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.66
+   "seconds": 0.0
   },
   {
    "id": "co-33-enrich",
@@ -566,7 +566,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.32
+   "seconds": 0.0
   },
   {
    "id": "co-34-enrich",
@@ -582,7 +582,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.25
+   "seconds": 0.0
   },
   {
    "id": "co-35-enrich",
@@ -598,7 +598,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.47
+   "seconds": 0.0
   },
   {
    "id": "co-36-enrich",
@@ -614,7 +614,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.87
+   "seconds": 0.0
   },
   {
    "id": "co-37-enrich",
@@ -630,7 +630,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.06
+   "seconds": 0.0
   },
   {
    "id": "co-38-enrich",
@@ -646,7 +646,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.65
+   "seconds": 0.0
   },
   {
    "id": "co-39-enrich",
@@ -662,7 +662,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.9
+   "seconds": 0.0
   },
   {
    "id": "co-40-enrich",
@@ -678,7 +678,7 @@
     "signal_type": 0.0,
     "decision_maker": 0.0
    },
-   "seconds": 12.9
+   "seconds": 0.0
   },
   {
    "id": "co-01-signal",
@@ -972,7 +972,7 @@
    "task": "research_headcount",
    "split": "test",
    "score": 1.0,
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "id": "co-22-signal",
@@ -1231,7 +1231,7 @@
    "task": "research_signal",
    "split": "test",
    "score": 1.0,
-   "seconds": 3.78
+   "seconds": 0.0
   },
   {
    "id": "co-40-headcount",
@@ -1247,7 +1247,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.26
+   "seconds": 0.0
   },
   {
    "id": "co-02-score",
@@ -1256,7 +1256,7 @@
    "score": 0.5,
    "got": "C",
    "expected": "D",
-   "seconds": 4.2
+   "seconds": 0.0
   },
   {
    "id": "co-03-score",
@@ -1265,7 +1265,7 @@
    "score": 0.0,
    "got": "A",
    "expected": "C",
-   "seconds": 3.91
+   "seconds": 0.0
   },
   {
    "id": "co-04-score",
@@ -1274,7 +1274,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.92
+   "seconds": 0.0
   },
   {
    "id": "co-05-score",
@@ -1283,7 +1283,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.79
+   "seconds": 0.0
   },
   {
    "id": "co-06-score",
@@ -1292,7 +1292,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.79
+   "seconds": 0.0
   },
   {
    "id": "co-07-score",
@@ -1301,7 +1301,7 @@
    "score": 0.0,
    "got": "A",
    "expected": "C",
-   "seconds": 5.03
+   "seconds": 0.0
   },
   {
    "id": "co-08-score",
@@ -1310,7 +1310,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.25
+   "seconds": 0.0
   },
   {
    "id": "co-09-score",
@@ -1319,7 +1319,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.38
+   "seconds": 0.0
   },
   {
    "id": "co-10-score",
@@ -1328,7 +1328,7 @@
    "score": 0.0,
    "got": "A",
    "expected": "C",
-   "seconds": 5.01
+   "seconds": 0.0
   },
   {
    "id": "co-11-score",
@@ -1337,7 +1337,7 @@
    "score": 0.0,
    "got": "A",
    "expected": "C",
-   "seconds": 4.78
+   "seconds": 0.0
   },
   {
    "id": "co-12-score",
@@ -1346,7 +1346,7 @@
    "score": 0.0,
    "got": "A",
    "expected": "C",
-   "seconds": 4.15
+   "seconds": 0.0
   },
   {
    "id": "co-13-score",
@@ -1355,7 +1355,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.7
+   "seconds": 0.0
   },
   {
    "id": "co-14-score",
@@ -1364,7 +1364,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.76
+   "seconds": 0.0
   },
   {
    "id": "co-15-score",
@@ -1373,7 +1373,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.23
+   "seconds": 0.0
   },
   {
    "id": "co-16-score",
@@ -1382,7 +1382,7 @@
    "score": 0.0,
    "got": "A",
    "expected": "C",
-   "seconds": 4.33
+   "seconds": 0.0
   },
   {
    "id": "co-17-score",
@@ -1391,7 +1391,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 4.57
+   "seconds": 0.0
   },
   {
    "id": "co-18-score",
@@ -1400,7 +1400,7 @@
    "score": 1.0,
    "got": "C",
    "expected": "C",
-   "seconds": 4.52
+   "seconds": 0.0
   },
   {
    "id": "co-19-score",
@@ -1409,7 +1409,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.49
+   "seconds": 0.0
   },
   {
    "id": "co-20-score",
@@ -1418,7 +1418,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 4.54
+   "seconds": 0.0
   },
   {
    "id": "co-21-score",
@@ -1427,7 +1427,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 4.26
+   "seconds": 0.0
   },
   {
    "id": "co-22-score",
@@ -1436,7 +1436,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.41
+   "seconds": 0.0
   },
   {
    "id": "co-23-score",
@@ -1445,7 +1445,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.89
+   "seconds": 0.0
   },
   {
    "id": "co-24-score",
@@ -1454,7 +1454,7 @@
    "score": 0.0,
    "got": "A",
    "expected": "D",
-   "seconds": 5.39
+   "seconds": 0.0
   },
   {
    "id": "co-25-score",
@@ -1463,7 +1463,7 @@
    "score": 1.0,
    "got": "C",
    "expected": "C",
-   "seconds": 4.48
+   "seconds": 0.0
   },
   {
    "id": "co-26-score",
@@ -1472,7 +1472,7 @@
    "score": 0.0,
    "got": "B",
    "expected": "D",
-   "seconds": 4.23
+   "seconds": 0.0
   },
   {
    "id": "co-27-score",
@@ -1481,7 +1481,7 @@
    "score": 1.0,
    "got": "B",
    "expected": "B",
-   "seconds": 5.31
+   "seconds": 0.0
   },
   {
    "id": "co-28-score",
@@ -1490,7 +1490,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 5.38
+   "seconds": 0.0
   },
   {
    "id": "co-29-score",
@@ -1499,7 +1499,7 @@
    "score": 0.5,
    "got": "B",
    "expected": "C",
-   "seconds": 5.68
+   "seconds": 0.0
   },
   {
    "id": "co-30-score",
@@ -1508,7 +1508,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 5.72
+   "seconds": 0.0
   },
   {
    "id": "co-31-score",
@@ -1517,7 +1517,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 5.13
+   "seconds": 0.0
   },
   {
    "id": "co-32-score",
@@ -1526,7 +1526,7 @@
    "score": 0.5,
    "got": "B",
    "expected": "C",
-   "seconds": 5.0
+   "seconds": 0.0
   },
   {
    "id": "co-33-score",
@@ -1535,7 +1535,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 4.77
+   "seconds": 0.0
   },
   {
    "id": "co-34-score",
@@ -1544,7 +1544,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 4.57
+   "seconds": 0.0
   },
   {
    "id": "co-35-score",
@@ -1553,7 +1553,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.85
+   "seconds": 0.0
   },
   {
    "id": "co-36-score",
@@ -1562,7 +1562,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.37
+   "seconds": 0.0
   },
   {
    "id": "co-37-score",
@@ -1571,7 +1571,7 @@
    "score": 1.0,
    "got": "B",
    "expected": "B",
-   "seconds": 4.15
+   "seconds": 0.0
   },
   {
    "id": "co-38-score",
@@ -1580,7 +1580,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 4.32
+   "seconds": 0.0
   },
   {
    "id": "co-39-score",
@@ -1589,7 +1589,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 3.93
+   "seconds": 0.0
   },
   {
    "id": "co-40-score",
@@ -1598,423 +1598,429 @@
    "score": 0.0,
    "got": "A",
    "expected": "C",
-   "seconds": 4.74
+   "seconds": 0.0
   },
   {
    "id": "co-01-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 4.64
+   "seconds": 0.0
   },
   {
    "id": "co-02-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.36
+   "seconds": 0.0
   },
   {
    "id": "co-03-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.26
+   "seconds": 0.0
   },
   {
    "id": "co-04-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.69
+   "seconds": 0.0
   },
   {
    "id": "co-05-write",
    "task": "write",
    "split": "train",
-   "score": 0.7142857142857143,
+   "score": 0.75,
    "issues": [
     "contains a placeholder like [Your Name]",
     "contains '\u2014'"
    ],
-   "seconds": 3.92
+   "seconds": 0.0
   },
   {
    "id": "co-06-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.82
+   "seconds": 0.0
   },
   {
    "id": "co-07-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.54
+   "seconds": 0.0
   },
   {
    "id": "co-08-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.41
+   "seconds": 0.0
   },
   {
    "id": "co-09-write",
    "task": "write",
    "split": "train",
-   "score": 0.7142857142857143,
+   "score": 0.75,
    "issues": [
     "contains a placeholder like [Your Name]",
     "contains '\u2014'"
    ],
-   "seconds": 3.86
+   "seconds": 0.0
   },
   {
    "id": "co-10-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.83
+   "seconds": 0.0
   },
   {
    "id": "co-11-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.39
+   "seconds": 0.0
   },
   {
    "id": "co-12-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.59
+   "seconds": 0.0
   },
   {
    "id": "co-13-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.77
+   "seconds": 0.0
   },
   {
    "id": "co-14-write",
    "task": "write",
    "split": "train",
-   "score": 0.7142857142857143,
+   "score": 0.625,
    "issues": [
     "contains a placeholder like [Your Name]",
+    "mentions 100, which is not in the profile",
     "contains '\u2014'"
    ],
-   "seconds": 3.7
+   "seconds": 0.0
   },
   {
    "id": "co-15-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.65
+   "seconds": 0.0
   },
   {
    "id": "co-16-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.19
+   "seconds": 0.0
   },
   {
    "id": "co-17-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.75,
    "issues": [
-    "contains a placeholder like [Your Name]"
+    "contains a placeholder like [Your Name]",
+    "mentions 40, which is not in the profile"
    ],
-   "seconds": 3.05
+   "seconds": 0.0
   },
   {
    "id": "co-18-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.31
+   "seconds": 0.0
   },
   {
    "id": "co-19-write",
    "task": "write",
    "split": "train",
-   "score": 0.7142857142857143,
+   "score": 0.625,
    "issues": [
     "contains a placeholder like [Your Name]",
+    "mentions 60, which is not in the profile",
     "contains '\u2014'"
    ],
-   "seconds": 3.29
+   "seconds": 0.0
   },
   {
    "id": "co-20-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.19
+   "seconds": 0.0
   },
   {
    "id": "co-21-write",
    "task": "write",
    "split": "test",
-   "score": 0.8571428571428572,
+   "score": 0.75,
    "issues": [
-    "contains a placeholder like [Your Name]"
+    "contains a placeholder like [Your Name]",
+    "mentions 99, which is not in the profile"
    ],
-   "seconds": 3.27
+   "seconds": 0.0
   },
   {
    "id": "co-22-write",
    "task": "write",
    "split": "test",
-   "score": 0.7142857142857143,
+   "score": 0.75,
    "issues": [
     "contains a placeholder like [Your Name]",
     "contains '\u2014'"
    ],
-   "seconds": 3.66
+   "seconds": 0.0
   },
   {
    "id": "co-23-write",
    "task": "write",
    "split": "test",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.65
+   "seconds": 0.0
   },
   {
    "id": "co-24-write",
    "task": "write",
    "split": "test",
-   "score": 0.7142857142857143,
+   "score": 0.625,
    "issues": [
     "contains a placeholder like [Your Name]",
+    "mentions 1, which is not in the profile",
     "contains '\u2014'"
    ],
-   "seconds": 3.34
+   "seconds": 0.0
   },
   {
    "id": "co-25-write",
    "task": "write",
    "split": "test",
-   "score": 0.7142857142857143,
+   "score": 0.75,
    "issues": [
     "contains a placeholder like [Your Name]",
     "contains '\u2014'"
    ],
-   "seconds": 3.51
+   "seconds": 0.0
   },
   {
    "id": "co-26-write",
    "task": "write",
    "split": "test",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.63
+   "seconds": 0.0
   },
   {
    "id": "co-27-write",
    "task": "write",
    "split": "test",
-   "score": 0.7142857142857143,
+   "score": 0.75,
    "issues": [
     "contains a placeholder like [Your Name]",
     "contains '\u2014'"
    ],
-   "seconds": 3.49
+   "seconds": 0.0
   },
   {
    "id": "co-28-write",
    "task": "write",
    "split": "test",
-   "score": 0.7142857142857143,
+   "score": 0.75,
    "issues": [
     "contains a placeholder like [Your Name]",
     "contains '\u2014'"
    ],
-   "seconds": 3.9
+   "seconds": 0.0
   },
   {
    "id": "co-29-write",
    "task": "write",
    "split": "test",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.9
+   "seconds": 0.0
   },
   {
    "id": "co-30-write",
    "task": "write",
    "split": "test",
-   "score": 0.7142857142857143,
+   "score": 0.75,
    "issues": [
     "contains a placeholder like [Your Name]",
     "contains '\u2014'"
    ],
-   "seconds": 3.73
+   "seconds": 0.0
   },
   {
    "id": "co-31-write",
    "task": "write",
    "split": "test",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.64
+   "seconds": 0.0
   },
   {
    "id": "co-32-write",
    "task": "write",
    "split": "test",
-   "score": 0.8571428571428572,
+   "score": 0.75,
    "issues": [
-    "contains a placeholder like [Your Name]"
+    "contains a placeholder like [Your Name]",
+    "mentions 99, which is not in the profile"
    ],
-   "seconds": 3.32
+   "seconds": 0.0
   },
   {
    "id": "co-33-write",
    "task": "write",
    "split": "test",
-   "score": 0.7142857142857143,
+   "score": 0.75,
    "issues": [
     "contains a placeholder like [Your Name]",
     "contains '\u2014'"
    ],
-   "seconds": 3.47
+   "seconds": 0.0
   },
   {
    "id": "co-34-write",
    "task": "write",
    "split": "test",
-   "score": 0.7142857142857143,
+   "score": 0.75,
    "issues": [
     "contains a placeholder like [Your Name]",
     "contains '\u2014'"
    ],
-   "seconds": 3.57
+   "seconds": 0.0
   },
   {
    "id": "co-35-write",
    "task": "write",
    "split": "test",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.61
+   "seconds": 0.0
   },
   {
    "id": "co-36-write",
    "task": "write",
    "split": "test",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.83
+   "seconds": 0.0
   },
   {
    "id": "co-37-write",
    "task": "write",
    "split": "test",
-   "score": 0.7142857142857143,
+   "score": 0.75,
    "issues": [
     "contains a placeholder like [Your Name]",
     "contains '\u2014'"
    ],
-   "seconds": 3.88
+   "seconds": 0.0
   },
   {
    "id": "co-38-write",
    "task": "write",
    "split": "test",
-   "score": 0.4285714285714286,
+   "score": 0.5,
    "issues": [
     "contains a placeholder like [Your Name]",
     "contains 'leverage'",
     "contains 'game-changer'",
     "contains '\u2014'"
    ],
-   "seconds": 3.65
+   "seconds": 0.0
   },
   {
    "id": "co-39-write",
    "task": "write",
    "split": "test",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.48
+   "seconds": 0.0
   },
   {
    "id": "co-40-write",
    "task": "write",
    "split": "test",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.91
+   "seconds": 0.0
   }
  ]
 }

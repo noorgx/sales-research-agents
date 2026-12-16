@@ -1,13 +1,13 @@
 {
  "prompt_version": "v2-8fe5e76a",
  "model": "qwen3.5:4b",
- "llm": "record",
+ "llm": "replay",
  "cases": 200,
  "errors": 0,
  "score": {
   "all": 0.866,
   "train": 0.895,
-  "test": 0.836
+  "test": 0.837
  },
  "by_task": {
   "enrich": {
@@ -27,18 +27,18 @@
    "test": 0.7
   },
   "write": {
-   "all": 0.989,
-   "test": 0.993
+   "all": 0.991,
+   "test": 0.994
   }
  },
- "calls": 162,
+ "calls": 160,
  "tokens": {
-  "input": 56605,
-  "output": 33589
+  "input": 55811,
+  "output": 32965
  },
  "cost_usd": 0.0,
- "estimated_cost_on_claude_opus_5_5_usd": 0.8982,
- "seconds": 382.1,
+ "estimated_cost_on_claude_opus_5_5_usd": 0.8825,
+ "seconds": 0.0,
  "results": [
   {
    "id": "co-01-enrich",
@@ -54,7 +54,7 @@
     "signal_type": 1.0,
     "decision_maker": 0.0
    },
-   "seconds": 12.31
+   "seconds": 0.0
   },
   {
    "id": "co-02-enrich",
@@ -70,7 +70,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 10.25
+   "seconds": 0.0
   },
   {
    "id": "co-03-enrich",
@@ -86,7 +86,7 @@
     "signal_type": 1.0,
     "decision_maker": 0.0
    },
-   "seconds": 13.76
+   "seconds": 0.0
   },
   {
    "id": "co-04-enrich",
@@ -102,7 +102,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.59
+   "seconds": 0.0
   },
   {
    "id": "co-05-enrich",
@@ -118,7 +118,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.86
+   "seconds": 0.0
   },
   {
    "id": "co-06-enrich",
@@ -134,7 +134,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.84
+   "seconds": 0.0
   },
   {
    "id": "co-07-enrich",
@@ -150,7 +150,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.26
+   "seconds": 0.0
   },
   {
    "id": "co-08-enrich",
@@ -166,7 +166,7 @@
     "signal_type": 1.0,
     "decision_maker": 0.0
    },
-   "seconds": 12.42
+   "seconds": 0.0
   },
   {
    "id": "co-09-enrich",
@@ -182,7 +182,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.53
+   "seconds": 0.0
   },
   {
    "id": "co-10-enrich",
@@ -198,7 +198,7 @@
     "signal_type": 0.0,
     "decision_maker": 0.0
    },
-   "seconds": 12.29
+   "seconds": 0.0
   },
   {
    "id": "co-11-enrich",
@@ -214,7 +214,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.44
+   "seconds": 0.0
   },
   {
    "id": "co-12-enrich",
@@ -230,7 +230,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.61
+   "seconds": 0.0
   },
   {
    "id": "co-13-enrich",
@@ -246,7 +246,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.37
+   "seconds": 0.0
   },
   {
    "id": "co-14-enrich",
@@ -262,7 +262,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.34
+   "seconds": 0.0
   },
   {
    "id": "co-15-enrich",
@@ -278,7 +278,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 14.3
+   "seconds": 0.0
   },
   {
    "id": "co-16-enrich",
@@ -294,7 +294,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 14.14
+   "seconds": 0.0
   },
   {
    "id": "co-17-enrich",
@@ -310,7 +310,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.32
+   "seconds": 0.0
   },
   {
    "id": "co-18-enrich",
@@ -326,7 +326,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.29
+   "seconds": 0.0
   },
   {
    "id": "co-19-enrich",
@@ -342,7 +342,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.28
+   "seconds": 0.0
   },
   {
    "id": "co-20-enrich",
@@ -358,7 +358,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.56
+   "seconds": 0.0
   },
   {
    "id": "co-21-enrich",
@@ -374,7 +374,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 14.04
+   "seconds": 0.0
   },
   {
    "id": "co-22-enrich",
@@ -390,7 +390,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.94
+   "seconds": 0.0
   },
   {
    "id": "co-23-enrich",
@@ -406,7 +406,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.76
+   "seconds": 0.0
   },
   {
    "id": "co-24-enrich",
@@ -422,7 +422,7 @@
     "signal_type": 1.0,
     "decision_maker": 0.0
    },
-   "seconds": 12.88
+   "seconds": 0.0
   },
   {
    "id": "co-25-enrich",
@@ -438,7 +438,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 14.46
+   "seconds": 0.0
   },
   {
    "id": "co-26-enrich",
@@ -454,7 +454,7 @@
     "signal_type": 1.0,
     "decision_maker": 0.0
    },
-   "seconds": 14.51
+   "seconds": 0.0
   },
   {
    "id": "co-27-enrich",
@@ -470,7 +470,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.21
+   "seconds": 0.0
   },
   {
    "id": "co-28-enrich",
@@ -486,7 +486,7 @@
     "signal_type": 1.0,
     "decision_maker": 0.0
    },
-   "seconds": 13.06
+   "seconds": 0.0
   },
   {
    "id": "co-29-enrich",
@@ -502,7 +502,7 @@
     "signal_type": 1.0,
     "decision_maker": 0.0
    },
-   "seconds": 12.16
+   "seconds": 0.0
   },
   {
    "id": "co-30-enrich",
@@ -518,7 +518,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 11.89
+   "seconds": 0.0
   },
   {
    "id": "co-31-enrich",
@@ -534,7 +534,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.74
+   "seconds": 0.0
   },
   {
    "id": "co-32-enrich",
@@ -550,7 +550,7 @@
     "signal_type": 1.0,
     "decision_maker": 0.0
    },
-   "seconds": 13.05
+   "seconds": 0.0
   },
   {
    "id": "co-33-enrich",
@@ -566,7 +566,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.47
+   "seconds": 0.0
   },
   {
    "id": "co-34-enrich",
@@ -582,7 +582,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.46
+   "seconds": 0.0
   },
   {
    "id": "co-35-enrich",
@@ -598,7 +598,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.94
+   "seconds": 0.0
   },
   {
    "id": "co-36-enrich",
@@ -614,7 +614,7 @@
     "signal_type": 1.0,
     "decision_maker": 0.0
    },
-   "seconds": 13.07
+   "seconds": 0.0
   },
   {
    "id": "co-37-enrich",
@@ -630,7 +630,7 @@
     "signal_type": 1.0,
     "decision_maker": 0.0
    },
-   "seconds": 12.89
+   "seconds": 0.0
   },
   {
    "id": "co-38-enrich",
@@ -646,7 +646,7 @@
     "signal_type": 0.0,
     "decision_maker": 1.0
    },
-   "seconds": 12.47
+   "seconds": 0.0
   },
   {
    "id": "co-39-enrich",
@@ -662,7 +662,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.31
+   "seconds": 0.0
   },
   {
    "id": "co-40-enrich",
@@ -678,7 +678,7 @@
     "signal_type": 1.0,
     "decision_maker": 1.0
    },
-   "seconds": 13.56
+   "seconds": 0.0
   },
   {
    "id": "co-01-signal",
@@ -1231,7 +1231,7 @@
    "task": "research_signal",
    "split": "test",
    "score": 1.0,
-   "seconds": 3.68
+   "seconds": 0.0
   },
   {
    "id": "co-40-headcount",
@@ -1247,7 +1247,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 3.19
+   "seconds": 0.0
   },
   {
    "id": "co-02-score",
@@ -1256,7 +1256,7 @@
    "score": 1.0,
    "got": "D",
    "expected": "D",
-   "seconds": 2.51
+   "seconds": 0.0
   },
   {
    "id": "co-03-score",
@@ -1265,7 +1265,7 @@
    "score": 1.0,
    "got": "C",
    "expected": "C",
-   "seconds": 2.21
+   "seconds": 0.0
   },
   {
    "id": "co-04-score",
@@ -1274,7 +1274,7 @@
    "score": 1.0,
    "got": "B",
    "expected": "B",
-   "seconds": 2.26
+   "seconds": 0.0
   },
   {
    "id": "co-05-score",
@@ -1283,7 +1283,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 2.19
+   "seconds": 0.0
   },
   {
    "id": "co-06-score",
@@ -1292,7 +1292,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 2.2
+   "seconds": 0.0
   },
   {
    "id": "co-07-score",
@@ -1301,7 +1301,7 @@
    "score": 1.0,
    "got": "C",
    "expected": "C",
-   "seconds": 2.45
+   "seconds": 0.0
   },
   {
    "id": "co-08-score",
@@ -1310,7 +1310,7 @@
    "score": 0.5,
    "got": "C",
    "expected": "B",
-   "seconds": 2.17
+   "seconds": 0.0
   },
   {
    "id": "co-09-score",
@@ -1319,7 +1319,7 @@
    "score": 1.0,
    "got": "B",
    "expected": "B",
-   "seconds": 2.02
+   "seconds": 0.0
   },
   {
    "id": "co-10-score",
@@ -1328,7 +1328,7 @@
    "score": 1.0,
    "got": "C",
    "expected": "C",
-   "seconds": 3.42
+   "seconds": 0.0
   },
   {
    "id": "co-11-score",
@@ -1337,7 +1337,7 @@
    "score": 1.0,
    "got": "C",
    "expected": "C",
-   "seconds": 3.24
+   "seconds": 0.0
   },
   {
    "id": "co-12-score",
@@ -1346,7 +1346,7 @@
    "score": 1.0,
    "got": "C",
    "expected": "C",
-   "seconds": 1.91
+   "seconds": 0.0
   },
   {
    "id": "co-13-score",
@@ -1355,7 +1355,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 2.01
+   "seconds": 0.0
   },
   {
    "id": "co-14-score",
@@ -1364,7 +1364,7 @@
    "score": 1.0,
    "got": "B",
    "expected": "B",
-   "seconds": 2.08
+   "seconds": 0.0
   },
   {
    "id": "co-15-score",
@@ -1373,7 +1373,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 2.05
+   "seconds": 0.0
   },
   {
    "id": "co-16-score",
@@ -1382,7 +1382,7 @@
    "score": 1.0,
    "got": "C",
    "expected": "C",
-   "seconds": 3.5
+   "seconds": 0.0
   },
   {
    "id": "co-17-score",
@@ -1391,7 +1391,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 3.65
+   "seconds": 0.0
   },
   {
    "id": "co-18-score",
@@ -1400,7 +1400,7 @@
    "score": 1.0,
    "got": "C",
    "expected": "C",
-   "seconds": 2.14
+   "seconds": 0.0
   },
   {
    "id": "co-19-score",
@@ -1409,7 +1409,7 @@
    "score": 1.0,
    "got": "B",
    "expected": "B",
-   "seconds": 2.03
+   "seconds": 0.0
   },
   {
    "id": "co-20-score",
@@ -1418,7 +1418,7 @@
    "score": 0.5,
    "got": "B",
    "expected": "A",
-   "seconds": 2.08
+   "seconds": 0.0
   },
   {
    "id": "co-21-score",
@@ -1427,7 +1427,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 2.3
+   "seconds": 0.0
   },
   {
    "id": "co-22-score",
@@ -1436,7 +1436,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 2.49
+   "seconds": 0.0
   },
   {
    "id": "co-23-score",
@@ -1445,7 +1445,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 2.56
+   "seconds": 0.0
   },
   {
    "id": "co-24-score",
@@ -1454,7 +1454,7 @@
    "score": 0.5,
    "got": "C",
    "expected": "D",
-   "seconds": 2.02
+   "seconds": 0.0
   },
   {
    "id": "co-25-score",
@@ -1463,7 +1463,7 @@
    "score": 0.0,
    "got": "A",
    "expected": "C",
-   "seconds": 3.68
+   "seconds": 0.0
   },
   {
    "id": "co-26-score",
@@ -1472,7 +1472,7 @@
    "score": 0.5,
    "got": "C",
    "expected": "D",
-   "seconds": 4.22
+   "seconds": 0.0
   },
   {
    "id": "co-27-score",
@@ -1481,7 +1481,7 @@
    "score": 0.5,
    "got": "C",
    "expected": "B",
-   "seconds": 2.63
+   "seconds": 0.0
   },
   {
    "id": "co-28-score",
@@ -1490,7 +1490,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 2.6
+   "seconds": 0.0
   },
   {
    "id": "co-29-score",
@@ -1499,7 +1499,7 @@
    "score": 0.5,
    "got": "D",
    "expected": "C",
-   "seconds": 2.4
+   "seconds": 0.0
   },
   {
    "id": "co-30-score",
@@ -1508,7 +1508,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 2.25
+   "seconds": 0.0
   },
   {
    "id": "co-31-score",
@@ -1517,7 +1517,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 2.1
+   "seconds": 0.0
   },
   {
    "id": "co-32-score",
@@ -1526,7 +1526,7 @@
    "score": 1.0,
    "got": "C",
    "expected": "C",
-   "seconds": 2.41
+   "seconds": 0.0
   },
   {
    "id": "co-33-score",
@@ -1535,7 +1535,7 @@
    "score": 0.5,
    "got": "B",
    "expected": "A",
-   "seconds": 2.24
+   "seconds": 0.0
   },
   {
    "id": "co-34-score",
@@ -1544,7 +1544,7 @@
    "score": 1.0,
    "got": "A",
    "expected": "A",
-   "seconds": 2.1
+   "seconds": 0.0
   },
   {
    "id": "co-35-score",
@@ -1553,7 +1553,7 @@
    "score": 0.5,
    "got": "C",
    "expected": "B",
-   "seconds": 2.22
+   "seconds": 0.0
   },
   {
    "id": "co-36-score",
@@ -1562,7 +1562,7 @@
    "score": 1.0,
    "got": "B",
    "expected": "B",
-   "seconds": 2.33
+   "seconds": 0.0
   },
   {
    "id": "co-37-score",
@@ -1571,7 +1571,7 @@
    "score": 0.5,
    "got": "C",
    "expected": "B",
-   "seconds": 2.63
+   "seconds": 0.0
   },
   {
    "id": "co-38-score",
@@ -1580,7 +1580,7 @@
    "score": 0.5,
    "got": "A",
    "expected": "B",
-   "seconds": 2.51
+   "seconds": 0.0
   },
   {
    "id": "co-39-score",
@@ -1589,7 +1589,7 @@
    "score": 1.0,
    "got": "B",
    "expected": "B",
-   "seconds": 2.27
+   "seconds": 0.0
   },
   {
    "id": "co-40-score",
@@ -1598,7 +1598,7 @@
    "score": 1.0,
    "got": "C",
    "expected": "C",
-   "seconds": 2.93
+   "seconds": 0.0
   },
   {
    "id": "co-01-write",
@@ -1606,7 +1606,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.29
+   "seconds": 0.0
   },
   {
    "id": "co-02-write",
@@ -1614,17 +1614,17 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.25
+   "seconds": 0.0
   },
   {
    "id": "co-03-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.66
+   "seconds": 0.0
   },
   {
    "id": "co-04-write",
@@ -1632,7 +1632,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.52
+   "seconds": 0.0
   },
   {
    "id": "co-05-write",
@@ -1640,7 +1640,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.34
+   "seconds": 0.0
   },
   {
    "id": "co-06-write",
@@ -1648,7 +1648,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.18
+   "seconds": 0.0
   },
   {
    "id": "co-07-write",
@@ -1656,7 +1656,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.26
+   "seconds": 0.0
   },
   {
    "id": "co-08-write",
@@ -1664,7 +1664,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.33
+   "seconds": 0.0
   },
   {
    "id": "co-09-write",
@@ -1672,7 +1672,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.33
+   "seconds": 0.0
   },
   {
    "id": "co-10-write",
@@ -1680,7 +1680,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.46
+   "seconds": 0.0
   },
   {
    "id": "co-11-write",
@@ -1688,7 +1688,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.69
+   "seconds": 0.0
   },
   {
    "id": "co-12-write",
@@ -1696,7 +1696,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.74
+   "seconds": 0.0
   },
   {
    "id": "co-13-write",
@@ -1704,17 +1704,17 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.38
+   "seconds": 0.0
   },
   {
    "id": "co-14-write",
    "task": "write",
    "split": "train",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.27
+   "seconds": 0.0
   },
   {
    "id": "co-15-write",
@@ -1722,7 +1722,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.12
+   "seconds": 0.0
   },
   {
    "id": "co-16-write",
@@ -1730,7 +1730,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.04
+   "seconds": 0.0
   },
   {
    "id": "co-17-write",
@@ -1738,7 +1738,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.21
+   "seconds": 0.0
   },
   {
    "id": "co-18-write",
@@ -1746,7 +1746,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.36
+   "seconds": 0.0
   },
   {
    "id": "co-19-write",
@@ -1754,7 +1754,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.56
+   "seconds": 0.0
   },
   {
    "id": "co-20-write",
@@ -1762,7 +1762,7 @@
    "split": "train",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.51
+   "seconds": 0.0
   },
   {
    "id": "co-21-write",
@@ -1770,7 +1770,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.26
+   "seconds": 0.0
   },
   {
    "id": "co-22-write",
@@ -1778,17 +1778,17 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 2.99
+   "seconds": 0.0
   },
   {
    "id": "co-23-write",
    "task": "write",
    "split": "test",
-   "score": 0.8571428571428572,
+   "score": 0.875,
    "issues": [
     "contains a placeholder like [Your Name]"
    ],
-   "seconds": 3.25
+   "seconds": 0.0
   },
   {
    "id": "co-24-write",
@@ -1796,7 +1796,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.47
+   "seconds": 0.0
   },
   {
    "id": "co-25-write",
@@ -1804,7 +1804,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.2
+   "seconds": 0.0
   },
   {
    "id": "co-26-write",
@@ -1812,7 +1812,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.3
+   "seconds": 0.0
   },
   {
    "id": "co-27-write",
@@ -1820,7 +1820,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.62
+   "seconds": 0.0
   },
   {
    "id": "co-28-write",
@@ -1828,7 +1828,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.34
+   "seconds": 0.0
   },
   {
    "id": "co-29-write",
@@ -1836,7 +1836,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.01
+   "seconds": 0.0
   },
   {
    "id": "co-30-write",
@@ -1844,7 +1844,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.45
+   "seconds": 0.0
   },
   {
    "id": "co-31-write",
@@ -1852,7 +1852,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.29
+   "seconds": 0.0
   },
   {
    "id": "co-32-write",
@@ -1860,7 +1860,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 2.93
+   "seconds": 0.0
   },
   {
    "id": "co-33-write",
@@ -1868,7 +1868,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.34
+   "seconds": 0.0
   },
   {
    "id": "co-34-write",
@@ -1876,7 +1876,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.43
+   "seconds": 0.0
   },
   {
    "id": "co-35-write",
@@ -1884,7 +1884,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.31
+   "seconds": 0.0
   },
   {
    "id": "co-36-write",
@@ -1892,7 +1892,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.49
+   "seconds": 0.0
   },
   {
    "id": "co-37-write",
@@ -1900,7 +1900,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.51
+   "seconds": 0.0
   },
   {
    "id": "co-38-write",
@@ -1908,7 +1908,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.22
+   "seconds": 0.0
   },
   {
    "id": "co-39-write",
@@ -1916,7 +1916,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.18
+   "seconds": 0.0
   },
   {
    "id": "co-40-write",
@@ -1924,7 +1924,7 @@
    "split": "test",
    "score": 1.0,
    "issues": [],
-   "seconds": 3.63
+   "seconds": 0.0
   }
  ]
 }
