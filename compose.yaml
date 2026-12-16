@@ -1,0 +1,67 @@
+name: sra
+
+x-app-env: &app-env
+  DATABASE_URL: postgresql://sra:sra_local_only@db:5432/sra
+  SMTP_HOST: mailpit
+  SMTP_PORT: "1025"
+  # ollama: the local model on the host (free). claude: set ANTHROPIC_API_KEY. replay: recorded calls only.
+  SRA_LLM: ${SRA_LLM:-ollama}
+  SRA_MODEL: ${SRA_MODEL:-qwen3:4b}
+  OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  SRA_WEB: ${SRA_WEB:-corpus}
+  SEARXNG_URL: http://searxng:8080
+  SRA_RUN_BUDGET_USD: "5"
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: sra
+      POSTGRES_PASSWORD: sra_local_only
+      POSTGRES_DB: sra
+    ports: ["127.0.0.1:55450:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sra -d sra"]
+      interval: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:8025:8025"]
+
+  api:
+    build: .
+    environment: *app-env
+    ports: ["127.0.0.1:8000:8000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 5s
+      retries: 20
+
+  worker:
+    build: .
+    command: ["python", "-m", "sales_research_agents.worker"]
+    environment: *app-env
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on:
+      api: { condition: service_healthy }
+    stop_grace_period: 30s
+
+  web:
+    build: ./web
+    ports: ["127.0.0.1:5180:80"]
+    depends_on: [api]
+
+  searxng:
+    image: searxng/searxng:latest  # optional real-web search; pin a digest in production
+    profiles: [web]
+    volumes: ["./deploy/searxng:/etc/searxng:ro"]
+    ports: ["127.0.0.1:8888:8080"]
+
+volumes:
+  pgdata:

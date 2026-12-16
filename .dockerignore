@@ -1,0 +1,8 @@
+.venv
+.git
+web/node_modules
+web/dist
+artifacts
+**/__pycache__
+.pytest_cache
+.ruff_cache
