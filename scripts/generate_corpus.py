@@ -14,8 +14,28 @@ from pathlib import Path
 random.seed(20261216)
 ROOT = Path(__file__).resolve().parent.parent / "corpus"
 
-PREFIX = ["Bright", "North", "Quill", "Harbor", "Cinder", "Maple", "Signal", "Ember", "Tidal", "Granite",
-          "Copper", "Orbit", "Willow", "Summit", "Lumen", "Juniper", "Atlas", "Beacon", "Cobalt", "Fern"]
+PREFIX = [
+    "Bright",
+    "North",
+    "Quill",
+    "Harbor",
+    "Cinder",
+    "Maple",
+    "Signal",
+    "Ember",
+    "Tidal",
+    "Granite",
+    "Copper",
+    "Orbit",
+    "Willow",
+    "Summit",
+    "Lumen",
+    "Juniper",
+    "Atlas",
+    "Beacon",
+    "Cobalt",
+    "Fern",
+]
 SUFFIX = ["loom", "stack", "works", "metrics", "flow", "ledger", "grid", "forge", "nest", "path"]
 INDUSTRIES = {
     "B2B SaaS": ["subscription analytics", "HR software", "procurement platform", "field service app"],
@@ -25,24 +45,83 @@ INDUSTRIES = {
     "Logistics": ["freight visibility", "last-mile delivery"],
     "Manufacturing": ["industrial sensors", "contract manufacturing"],
 }
-CITIES = [("Austin", "US"), ("Denver", "US"), ("Toronto", "CA"), ("Leeds", "GB"), ("Dublin", "IE"),
-          ("Lisbon", "PT"), ("Berlin", "DE"), ("Amsterdam", "NL"), ("Chicago", "US"), ("Manchester", "GB")]
-STACKS = [["Snowflake", "dbt", "Airflow"], ["BigQuery", "dbt", "Fivetran"], ["Postgres", "Metabase"],
-          ["Redshift", "Airflow", "Looker"], ["Databricks", "Spark", "dbt"], ["MySQL", "Excel"],
-          ["Snowflake", "Fivetran", "Looker"], ["BigQuery", "Dataform"]]
+CITIES = [
+    ("Austin", "US"),
+    ("Denver", "US"),
+    ("Toronto", "CA"),
+    ("Leeds", "GB"),
+    ("Dublin", "IE"),
+    ("Lisbon", "PT"),
+    ("Berlin", "DE"),
+    ("Amsterdam", "NL"),
+    ("Chicago", "US"),
+    ("Manchester", "GB"),
+]
+STACKS = [
+    ["Snowflake", "dbt", "Airflow"],
+    ["BigQuery", "dbt", "Fivetran"],
+    ["Postgres", "Metabase"],
+    ["Redshift", "Airflow", "Looker"],
+    ["Databricks", "Spark", "dbt"],
+    ["MySQL", "Excel"],
+    ["Snowflake", "Fivetran", "Looker"],
+    ["BigQuery", "Dataform"],
+]
 FUNDING = ["Bootstrapped", "Seed", "Series A", "Series B", "Series C", "Private equity backed"]
 SIGNALS = [
     ("hiring", "is hiring a {role}", ["Head of Data", "Analytics Engineer", "Data Platform Lead", "Senior Data Engineer"]),
     ("funding", "raised a {round} round of {amount}", None),
-    ("launch", "launched {product}", ["a self-serve analytics portal", "real-time dashboards for customers", "an API for partners"]),
+    (
+        "launch",
+        "launched {product}",
+        ["a self-serve analytics portal", "real-time dashboards for customers", "an API for partners"],
+    ),
     ("expansion", "opened a new office in {city}", None),
     ("incident", "apologised for a reporting outage that delayed customer invoices", None),
 ]
-PAINS = ["data pipelines break silently", "dashboards disagree with finance numbers", "slow month-end reporting",
-         "no owner for data quality", "manual CSV exports between tools"]
-FIRST = ["Ana", "Ben", "Chloe", "Dev", "Elena", "Femi", "Grace", "Hugo", "Ines", "Jonah", "Kira", "Liam", "Maya", "Nico", "Omar", "Priya"]
-LAST = ["Alvarez", "Brennan", "Costa", "Dubois", "Eze", "Fischer", "Garcia", "Haddad", "Ivanova", "Jensen", "Khan", "Lopez", "Moreau", "Novak"]
+PAINS = [
+    "data pipelines break silently",
+    "dashboards disagree with finance numbers",
+    "slow month-end reporting",
+    "no owner for data quality",
+    "manual CSV exports between tools",
+]
+FIRST = [
+    "Ana",
+    "Ben",
+    "Chloe",
+    "Dev",
+    "Elena",
+    "Femi",
+    "Grace",
+    "Hugo",
+    "Ines",
+    "Jonah",
+    "Kira",
+    "Liam",
+    "Maya",
+    "Nico",
+    "Omar",
+    "Priya",
+]
+LAST = [
+    "Alvarez",
+    "Brennan",
+    "Costa",
+    "Dubois",
+    "Eze",
+    "Fischer",
+    "Garcia",
+    "Haddad",
+    "Ivanova",
+    "Jensen",
+    "Khan",
+    "Lopez",
+    "Moreau",
+    "Novak",
+]
 TITLES = ["VP Data", "Head of Analytics", "CTO", "Director of Data Engineering", "COO"]
+
 
 # Ideal customer profile of the fictional seller (Pipewatch: data pipeline monitoring).
 def icp_tier(c):
@@ -77,7 +156,9 @@ def make_company(i):
     if stype == "hiring":
         detail = template.format(role=random.choice(options))
     elif stype == "funding":
-        detail = template.format(round=random.choice(["Series A", "Series B", "Series C"]), amount=f"${random.choice([8, 15, 22, 40, 65])}M")
+        detail = template.format(
+            round=random.choice(["Series A", "Series B", "Series C"]), amount=f"${random.choice([8, 15, 22, 40, 65])}M"
+        )
     elif stype == "launch":
         detail = template.format(product=random.choice(options))
     elif stype == "expansion":
@@ -127,7 +208,11 @@ def site(c):
     ][v]
     careers = (
         f"<h1>Careers</h1><p>Our data team works with {stack}.</p>"
-        + (f"<h2>Open roles</h2><p>{c['signal']['detail'].replace(c['name'] + ' is hiring a ', '')}</p>" if c["signal"]["type"] == "hiring" else "<p>No open roles right now.</p>")
+        + (
+            f"<h2>Open roles</h2><p>{c['signal']['detail'].replace(c['name'] + ' is hiring a ', '')}</p>"
+            if c["signal"]["type"] == "hiring"
+            else "<p>No open roles right now.</p>"
+        )
         + f"<p>What we want to fix next: {c['pain_point']}.</p>"
     )
     stale = max(5, c["employees"] // 3)
@@ -135,10 +220,12 @@ def site(c):
         f"<h1>News</h1><article><h2>{c['signal']['month']}</h2><p>{c['signal']['detail']}.</p></article>"
         f"<article><h2>2021-03</h2><p>{c['name']} reached {stale} employees and moved into a new office.</p></article>"
     )
-    return {"index.html": PAGE.format(title="Home", name=c["name"], city=c["hq_city"], body=home),
-            "about.html": PAGE.format(title="About", name=c["name"], city=c["hq_city"], body=about),
-            "careers.html": PAGE.format(title="Careers", name=c["name"], city=c["hq_city"], body=careers),
-            "news.html": PAGE.format(title="News", name=c["name"], city=c["hq_city"], body=news)}
+    return {
+        "index.html": PAGE.format(title="Home", name=c["name"], city=c["hq_city"], body=home),
+        "about.html": PAGE.format(title="About", name=c["name"], city=c["hq_city"], body=about),
+        "careers.html": PAGE.format(title="Careers", name=c["name"], city=c["hq_city"], body=careers),
+        "news.html": PAGE.format(title="News", name=c["name"], city=c["hq_city"], body=news),
+    }
 
 
 def main():
@@ -151,7 +238,9 @@ def main():
         for name, html in site(c).items():
             (d / name).write_text(html, encoding="utf-8")
     (ROOT / "companies.json").write_text(json.dumps(companies, indent=2) + "\n", encoding="utf-8")
-    (ROOT / "leads.csv").write_text("company,domain\n" + "".join(f"{c['name']},{c['domain']}\n" for c in companies), encoding="utf-8")
+    (ROOT / "leads.csv").write_text(
+        "company,domain\n" + "".join(f"{c['name']},{c['domain']}\n" for c in companies), encoding="utf-8"
+    )
     tiers = {t: sum(c["tier"] == t for c in companies) for t in "ABCD"}
     print(f"40 companies, tiers {tiers}")
 

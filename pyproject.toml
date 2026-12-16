@@ -45,3 +45,7 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# HTML page templates for the fictional corpus
+"scripts/generate_corpus.py" = ["E501"]

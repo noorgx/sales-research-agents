@@ -27,7 +27,8 @@ class SmtpOutbox:
     def send(self, key: str, to_name: str, to_domain: str, subject: str, body: str) -> bool:
         with self.pool.connection() as conn:
             row = conn.execute(
-                "INSERT INTO sent_emails (key, to_domain, subject) VALUES (%s, %s, %s) ON CONFLICT (key) DO NOTHING RETURNING key",
+                "INSERT INTO sent_emails (key, to_domain, subject) VALUES (%s, %s, %s) "
+                "ON CONFLICT (key) DO NOTHING RETURNING key",
                 (key, to_domain, subject),
             ).fetchone()
             if row is None:
