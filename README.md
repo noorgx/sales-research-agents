@@ -17,19 +17,20 @@ default; its numbers need an API key and a spending yes (todo below).
 
 | Version | Profile fields | Finds latest news | Current headcount | Lead tier | Email checks | Overall | Tokens | Same tokens on Opus 5.5 |
 |---|---|---|---|---|---|---|---|---|
-| v1 baseline | 0.80 | 1.00 | 1.00 | 0.65 | 0.77 | 0.844 | 66.8k | $0.92 |
-| v2 hand-tuned rules | 0.74 | 0.80 | 0.95 | 0.70 | 0.99 | 0.836 | 64.5k | $0.90 |
-| V3_ROW |
+| v1 baseline | 0.80 | 1.00 | 1.00 | 0.65 | 0.78 | 0.846 | 74.6k | $0.91 |
+| v2 hand-tuned rules | 0.74 | 0.80 | 0.95 | 0.70 | 0.99 | 0.837 | 88.8k | $0.88 |
+| **v3** per-step best + DSPy scorer | 0.80 | 1.00 | 1.00 | 0.70 | 0.99 | **0.899** | 86.3k | $0.89 |
 
 - v2's rules lifted email quality (0.77 to 0.99) and scoring, but its longer research prompt cut news recall (1.00 to 0.80). The eval made the trade visible.
 - v3 takes, per step, the better of v1 and v2 on the train split, and DSPy GEPA tunes the scoring instructions on 20 train companies. Test companies are never used for choices.
+- Honest reading: the GEPA scorer found a real failure (it counted Dataform as dbt) but ties v2 on test scoring; v3's gain comes from combining steps. Scoring stays the weak step on a 4B model: promptfoo shows exact tier 9, 9 and 8 of 20 for v1, v2, v3, within one tier 17, 19 and 20 of 20, and v3 spends about 30% more tokens on that step (longer instructions).
 
 | What | Number |
 |---|---|
 | Graph overhead, no model time | 40 leads to review in 0.37 s cold (9 ms per lead), 0.19 s warm with account memory; review and send 20 ms |
 | Model time per lead | research 7.5 s, enrich 4.4 s (median, local GPU); the model is the whole bottleneck |
 | API under load (k6) | 50 run creates/s + 150 reads/s for 60 s: create p95 **6.9 ms**, read p95 3.1 ms, 0 errors; 600 repeated Idempotency-Keys returned the existing run (2,401 keys, 2,401 runs) |
-| Tests | 14 pytest (guardrails, cost and budget, tools, prompts, graph on recorded calls, API and worker lifecycle on Postgres with real SMTP), plus the 200-case eval and the promptfoo comparison |
+| Tests | 16 pytest (guardrails, cost and budget, tools, prompts, graph on recorded calls, API and worker lifecycle on Postgres with real SMTP), plus the 200-case eval and the promptfoo comparison |
 
 ## Screenshots
 
@@ -41,8 +42,8 @@ SCREENSHOTS
 
 - **Agents:** researcher (searches four angles, fetches only the company's own pages, every fact keeps its URL;
   facts citing a page it did not fetch are dropped), analyst (structured profile, then a tier against the rubric),
-  writer with a critic (7 checks: length, first name, the news, a question, no placeholders, no hype words, no em
-  dashes; one revision). Tier C and D get no email.
+  writer with a critic (8 checks: length, a real contact name, the news, a question, no placeholders, numbers only
+  from the current profile, no hype words, no em dashes; one revision). Tier C and D get no email.
 - **Workflow:** LangGraph `Send` fans out one branch per lead, `interrupt()` parks the run at review in the Postgres
   checkpointer, the worker resumes it with the decisions. A run survives restarts while it waits.
 - **Memory:** account memory keeps a profile for 30 days, so a second run on the same company skips research and
@@ -60,7 +61,7 @@ open http://localhost:5180                     # review screen;  Mailpit at http
 ```
 
 ```bash
-uv sync && uv run pytest -q                                   # 14 tests (start the db service for the service test)
+uv sync && uv run pytest -q                                   # 16 tests (start the db service for the service test)
 uv run python evals/run_eval.py --prompts v3 --llm ollama      # 200 cases, score and cost
 uv run --group tune python evals/tune_score.py                 # DSPy GEPA on the train split, writes prompts/v3.yaml
 PROMPTFOO_PYTHON=.venv/Scripts/python npx promptfoo@0.128.0 eval -c evals/promptfooconfig.yaml
