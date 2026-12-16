@@ -81,7 +81,7 @@ class ClaudeLLM:
 
 
 class OllamaLLM:
-    def __init__(self, model: str = "qwen3:4b", base_url: str = "http://127.0.0.1:11434", timeout: float = 180.0):
+    def __init__(self, model: str = "qwen3.5:4b", base_url: str = "http://127.0.0.1:11435", timeout: float = 180.0):
         self.model = model
         self.http = httpx.Client(base_url=base_url, timeout=timeout)
 
@@ -172,16 +172,16 @@ def llm_from_env(env: dict[str, str]) -> LLM:
     """SRA_LLM: claude | ollama | replay | record (records the ollama or claude adapter)."""
     kind = env.get("SRA_LLM", "replay")
     model = env.get("SRA_MODEL")
-    recordings = Path(env.get("SRA_RECORDINGS", "evals/recordings/qwen3-4b.jsonl"))
+    recordings = Path(env.get("SRA_RECORDINGS", "evals/recordings/graph.jsonl"))
     if kind == "claude":
         return ClaudeLLM(model=model or "claude-opus-5-5")
     if kind == "ollama":
-        return OllamaLLM(model=model or "qwen3:4b", base_url=env.get("OLLAMA_URL", "http://127.0.0.1:11434"))
+        return OllamaLLM(model=model or "qwen3.5:4b", base_url=env.get("OLLAMA_URL", "http://127.0.0.1:11435"))
     if kind == "record":
         inner: LLM = (
             ClaudeLLM(model=model)
             if model and model.startswith("claude")
-            else OllamaLLM(model=model or "qwen3:4b", base_url=env.get("OLLAMA_URL", "http://127.0.0.1:11434"))
+            else OllamaLLM(model=model or "qwen3.5:4b", base_url=env.get("OLLAMA_URL", "http://127.0.0.1:11435"))
         )
         return ReplayLLM(recordings, "record", inner)
-    return ReplayLLM(recordings, "replay", model=model or "qwen3:4b")
+    return ReplayLLM(recordings, "replay", model=model or "qwen3.5:4b")

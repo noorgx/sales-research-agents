@@ -6,8 +6,8 @@ x-app-env: &app-env
   SMTP_PORT: "1025"
   # ollama: the local model on the host (free). claude: set ANTHROPIC_API_KEY. replay: recorded calls only.
   SRA_LLM: ${SRA_LLM:-ollama}
-  SRA_MODEL: ${SRA_MODEL:-qwen3:4b}
-  OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+  SRA_MODEL: ${SRA_MODEL:-qwen3.5:4b}
+  OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
   ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
   SRA_WEB: ${SRA_WEB:-corpus}
   SEARXNG_URL: http://searxng:8080
@@ -20,7 +20,7 @@ services:
       POSTGRES_USER: sra
       POSTGRES_PASSWORD: sra_local_only
       POSTGRES_DB: sra
-    ports: ["127.0.0.1:55450:5432"]
+    ports: ["127.0.0.1:54450:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U sra -d sra"]
@@ -29,7 +29,7 @@ services:
 
   mailpit:
     image: axllent/mailpit:v1.27
-    ports: ["127.0.0.1:8025:8025"]
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
 
   api:
     build: .
@@ -57,6 +57,17 @@ services:
     ports: ["127.0.0.1:5180:80"]
     depends_on: [api]
 
+  # Local model server (GPU). First run on a new machine: docker compose run --rm ollama pull qwen3.5:4b
+  ollama:
+    image: ollama/ollama:0.40.22
+    profiles: [llm]
+    volumes: [ollama:/root/.ollama]
+    ports: ["127.0.0.1:11435:11434"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
   searxng:
     image: searxng/searxng:latest  # optional real-web search; pin a digest in production
     profiles: [web]
@@ -65,3 +76,6 @@ services:
 
 volumes:
   pgdata:
+  # OLLAMA_VOLUME lets a machine reuse model files it already has instead of downloading them again.
+  ollama:
+    name: ${OLLAMA_VOLUME:-sra_ollama}

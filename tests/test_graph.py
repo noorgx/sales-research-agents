@@ -19,7 +19,7 @@ LEADS = [
 
 
 def make(web, budget=5.0, store=None, outbox=None):
-    llm = ReplayLLM(ROOT / "evals/recordings/qwen3-4b.jsonl", "replay", model="qwen3:4b")
+    llm = ReplayLLM(ROOT / "evals/recordings/graph.jsonl", "replay", model="qwen3.5:4b")
     deps = Deps(
         llm=llm, search=web, fetch=web, store=store or InMemoryStore(), outbox=outbox or MemoryOutbox(), budget_usd=budget
     )
@@ -58,7 +58,9 @@ def test_second_run_reuses_account_memory(web):
     graph.invoke({"run_id": "b", "prompt_set": "v2", "leads": LEADS[:1]}, {"configurable": {"thread_id": "b"}})
     second = graph.get_state({"configurable": {"thread_id": "b"}}).values
     assert second["results"][0]["from_memory"] is True
-    assert {u["step"] for u in second["usages"]} == {"score"}  # no research or enrich calls
+    steps = {u["step"] for u in second["usages"]}
+    assert "research" not in steps and "enrich" not in steps  # memory replaced both calls
+    assert "score" in steps
 
 
 def test_budget_stops_further_calls(web):

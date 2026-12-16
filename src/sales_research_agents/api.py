@@ -16,7 +16,6 @@ import json
 import os
 from collections import defaultdict
 from contextlib import asynccontextmanager
-from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, Header, Request
@@ -53,8 +52,11 @@ app = FastAPI(title="Sales research agents", version="0.1.0", lifespan=lifespan)
 
 
 def problem(status: int, title: str, detail: str) -> JSONResponse:
-    return JSONResponse({"type": "about:blank", "title": title, "status": status, "detail": detail},
-                        status_code=status, media_type="application/problem+json")
+    return JSONResponse(
+        {"type": "about:blank", "title": title, "status": status, "detail": detail},
+        status_code=status,
+        media_type="application/problem+json",
+    )
 
 
 @app.exception_handler(runs.RunError)
@@ -80,14 +82,21 @@ def get_run(run_id: str):
         return problem(404, "Not found", "no such run")
     state = STATE["graph"].get_state({"configurable": {"thread_id": run_id}})
     values = state.values or {}
-    by_step: dict[str, dict] = defaultdict(lambda: {"calls": 0, "input_tokens": 0, "output_tokens": 0, "usd": 0.0, "seconds": 0.0})
+    by_step: dict[str, dict] = defaultdict(
+        lambda: {"calls": 0, "input_tokens": 0, "output_tokens": 0, "usd": 0.0, "seconds": 0.0}
+    )
     for u in values.get("usages", []):
         s = by_step[u["step"]]
         s["calls"] += 1
         for k in ("input_tokens", "output_tokens", "usd", "seconds"):
             s[k] += u[k]
-    return {**jsonable(run), "results": values.get("results", []), "sent": values.get("sent", []),
-            "cost_by_step": by_step, "waiting_for": list(state.next)}
+    return {
+        **jsonable(run),
+        "results": values.get("results", []),
+        "sent": values.get("sent", []),
+        "cost_by_step": by_step,
+        "waiting_for": list(state.next),
+    }
 
 
 @app.post("/api/runs/{run_id}/review", status_code=202)
@@ -100,8 +109,19 @@ def prompt_versions():
     results = {}
     for path in sorted((ROOT / "evals/results").glob("*__*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
-        results[path.stem] = {k: data[k] for k in ("prompt_version", "model", "score", "by_task", "tokens",
-                                                     "cost_usd", "estimated_cost_on_claude_opus_5_5_usd") if k in data}
+        results[path.stem] = {
+            k: data[k]
+            for k in (
+                "prompt_version",
+                "model",
+                "score",
+                "by_task",
+                "tokens",
+                "cost_usd",
+                "estimated_cost_on_claude_opus_5_5_usd",
+            )
+            if k in data
+        }
     return {"available": prompts.available(), "evals": results}
 
 

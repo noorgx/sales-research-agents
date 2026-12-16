@@ -39,11 +39,15 @@ def app_context(env: dict[str, str] | None = None):
         checkpointer.setup()
         store.setup()
         search, fetch = web_from_env(env)
-        outbox = SmtpOutbox(pool, env.get("SMTP_HOST", "127.0.0.1"), int(env.get("SMTP_PORT", "1025"))) \
-            if env.get("SMTP_HOST") else MemoryOutbox()
+        outbox = (
+            SmtpOutbox(pool, env.get("SMTP_HOST", "127.0.0.1"), int(env.get("SMTP_PORT", "1025")))
+            if env.get("SMTP_HOST")
+            else MemoryOutbox()
+        )
         llm = TracedLLM(llm_from_env(env))
-        deps = Deps(llm=llm, search=search, fetch=fetch, store=store, outbox=outbox,
-                    budget_usd=float(env.get("SRA_RUN_BUDGET_USD", "5")))
+        deps = Deps(
+            llm=llm, search=search, fetch=fetch, store=store, outbox=outbox, budget_usd=float(env.get("SRA_RUN_BUDGET_USD", "5"))
+        )
         graph = build_graph(deps, checkpointer=checkpointer)
         try:
             yield pool, graph, deps

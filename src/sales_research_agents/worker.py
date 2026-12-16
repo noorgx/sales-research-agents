@@ -33,8 +33,17 @@ def handle(pool, graph, deps, run: dict) -> None:
         status = "awaiting_review" if state.next == ("review",) else "done"
         runs.park(pool, run["id"], status, cost)
         RUNS.labels(status).inc()
-        log.info(json.dumps({"event": "run.parked", "run_id": run_id, "status": status, "cost_usd": round(cost, 4),
-                             "seconds": round(time.perf_counter() - started, 1)}))
+        log.info(
+            json.dumps(
+                {
+                    "event": "run.parked",
+                    "run_id": run_id,
+                    "status": status,
+                    "cost_usd": round(cost, 4),
+                    "seconds": round(time.perf_counter() - started, 1),
+                }
+            )
+        )
     except Exception as e:  # noqa: BLE001 - a failed run is recorded; the worker keeps going
         runs.park(pool, run["id"], "failed", 0, f"{type(e).__name__}: {e}"[:500])
         RUNS.labels("failed").inc()
@@ -56,7 +65,9 @@ def main() -> None:
             run = runs.claim(pool)
             if run is None:
                 with pool.connection() as conn:
-                    AWAITING_REVIEW.set(conn.execute("SELECT count(*) AS n FROM runs WHERE status='awaiting_review'").fetchone()["n"])
+                    AWAITING_REVIEW.set(
+                        conn.execute("SELECT count(*) AS n FROM runs WHERE status='awaiting_review'").fetchone()["n"]
+                    )
                 time.sleep(1)
                 continue
             handle(pool, graph, deps, run)

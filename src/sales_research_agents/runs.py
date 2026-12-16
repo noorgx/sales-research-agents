@@ -46,8 +46,11 @@ def get(pool: ConnectionPool, run_id: str) -> dict | None:
 
 def recent(pool: ConnectionPool, limit: int = 50) -> list[dict]:
     with pool.connection() as conn:
-        return conn.execute("SELECT id, status, prompt_set, jsonb_array_length(leads) AS leads, cost_usd, created_at "
-                            "FROM runs ORDER BY created_at DESC LIMIT %s", (limit,)).fetchall()
+        return conn.execute(
+            "SELECT id, status, prompt_set, jsonb_array_length(leads) AS leads, cost_usd, created_at "
+            "FROM runs ORDER BY created_at DESC LIMIT %s",
+            (limit,),
+        ).fetchall()
 
 
 def submit_review(pool: ConnectionPool, run_id: str, decisions: list[ReviewDecision]) -> dict:
