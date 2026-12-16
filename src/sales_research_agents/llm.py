@@ -179,7 +179,8 @@ def llm_from_env(env: dict[str, str]) -> LLM:
         return OllamaLLM(model=model or "qwen3:4b", base_url=env.get("OLLAMA_URL", "http://127.0.0.1:11434"))
     if kind == "record":
         inner: LLM = (
-            ClaudeLLM(model=model) if model and model.startswith("claude")
+            ClaudeLLM(model=model)
+            if model and model.startswith("claude")
             else OllamaLLM(model=model or "qwen3:4b", base_url=env.get("OLLAMA_URL", "http://127.0.0.1:11434"))
         )
         return ReplayLLM(recordings, "record", inner)

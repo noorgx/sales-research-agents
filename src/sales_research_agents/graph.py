@@ -88,8 +88,7 @@ def usage_row(u: Usage) -> dict[str, Any]:
 def build_graph(deps: Deps, checkpointer: Any = None):
     def fan_out(state: RunState) -> list[Send]:
         return [
-            Send("lead", {"run_id": state["run_id"], "prompt_set": state["prompt_set"], "lead": lead})
-            for lead in state["leads"]
+            Send("lead", {"run_id": state["run_id"], "prompt_set": state["prompt_set"], "lead": lead}) for lead in state["leads"]
         ]
 
     def lead_node(inp: LeadInput) -> dict[str, Any]:
@@ -125,8 +124,13 @@ def build_graph(deps: Deps, checkpointer: Any = None):
                 deps.store.put(
                     account_ns(lead.domain),
                     "profile",
-                    {"at": datetime.now(UTC).isoformat(), "domain": lead.domain, "notes": result.notes.model_dump(mode="json"),
-                     "profile": result.profile.model_dump(mode="json"), "prompt_set": prompts.version_id},
+                    {
+                        "at": datetime.now(UTC).isoformat(),
+                        "domain": lead.domain,
+                        "notes": result.notes.model_dump(mode="json"),
+                        "profile": result.profile.model_dump(mode="json"),
+                        "prompt_set": prompts.version_id,
+                    },
                 )
             guard()
             result.score, u = agents.score(result.profile, deps.llm, prompts)
@@ -145,11 +149,21 @@ def build_graph(deps: Deps, checkpointer: Any = None):
         pending = [r for r in state.get("results", []) if r.get("draft")]
         if not pending:
             return {"decisions": []}
-        decisions = interrupt({
-            "run_id": state["run_id"],
-            "drafts": [{"domain": r["lead"]["domain"], "company": r["lead"]["company"], "tier": r["score"]["tier"],
-                        "draft": r["draft"], "issues": r["draft_issues"]} for r in pending],
-        })
+        decisions = interrupt(
+            {
+                "run_id": state["run_id"],
+                "drafts": [
+                    {
+                        "domain": r["lead"]["domain"],
+                        "company": r["lead"]["company"],
+                        "tier": r["score"]["tier"],
+                        "draft": r["draft"],
+                        "issues": r["draft_issues"],
+                    }
+                    for r in pending
+                ],
+            }
+        )
         parsed = [ReviewDecision.model_validate(d) for d in decisions]
         for d in parsed:
             if d.note and d.action in ("edit", "reject"):
