@@ -1,0 +1,7 @@
+01-runs.png: "Start a run, see status and cost"
+02-review-full.png: "Full review page with sources and cost by step"
+03-review.png: "Drafts with tier, reasons and guardrail flags"
+04-review-decisions.png: "Reviewer fixes a wrong fact and rejects a placeholder with a note"
+05-run-done.png: "After review: sent, rejected, not drafted"
+06-mailpit.png: "Only the two approved emails reached SMTP"
+07-prompt-evals.png: "Prompt versions on the test set"
