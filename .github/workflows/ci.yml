@@ -65,7 +65,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: docker build -t sra-api . && docker build -t sra-web web
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: sra-api
           severity: CRITICAL,HIGH
