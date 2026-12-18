@@ -61,7 +61,7 @@ services:
   ollama:
     image: ollama/ollama:0.40.22
     profiles: [llm]
-    volumes: [ollama:/root/.ollama]
+    volumes: ["${OLLAMA_MODELS:-ollama}:/root/.ollama"]
     ports: ["127.0.0.1:11435:11434"]
     deploy:
       resources:
